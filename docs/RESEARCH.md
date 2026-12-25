@@ -1,5 +1,7 @@
 # Research behind PODS
 
+[White paper (PDF)](../publication/pods-white-paper.pdf) · [Data and code (ZIP)](../publication/pods-evidence-v1.2.zip) · [Period Health Guide](../publication/pods-period-health-guide.pdf) · [Hablist Member Guide](../publication/hablist-member-guide.pdf) · [All research](https://www.alphahealth.one/research)
+
 ## What do trackers document?
 
 We reviewed the instructions for ten period trackers. For each field, we counted how many trackers had documentation that described recording it.
@@ -27,6 +29,17 @@ All ten documented a calendar date, six described flow intensity, four described
 A file can tell a receiving app when someone logged bleeding without telling it which day they marked as the start of a period. [Read Your Body’s Clue import instructions](https://readyourbody.zendesk.com/hc/en-gb/articles/4402825050642-Clue-import-instructions) describe how its importer reconstructs starts from bleeding records.
 
 PODS records the person’s choice in the [confirmed starts extension](COMPATIBILITY.md#confirmed-period-starts). The [example file](../examples/confirmed-start.pods) shows how a start can occur on a date with no flow value.
+
+## Reproduce the two-day shift
+
+Pages 38–39 of the [white paper](../publication/pods-white-paper.pdf) compare two ways of reading the same fictional history. The [transfer example](../examples/hablist-transfer.pods) includes the dates needed to reproduce the comparison.
+
+| Start used by the receiving app | Next confirmed start | Interval |
+| --- | --- | --- |
+| November 4, selected by the person | December 3 | 29 days |
+| November 2, inferred from spotting | December 3 | 31 days |
+
+The difference comes from changing the start date during import. To check your implementation, [import and re-export the file](../README.md#verify-a-round-trip). Both confirmed dates should survive, even though December 3 has no daily entry.
 
 ## Study materials
 

@@ -1,10 +1,12 @@
 # Build a PODS importer and exporter
 
-Your app collects observations and stores them in its own database. Use PODS when someone chooses to share those records or bring them into a new app. The examples here use JavaScript. You can also use the [Rust reader](docs/RUST.md) or implement the [specification](SPEC.md) directly.
+When someone switches trackers, the original app exports the records they choose. Your app reads that `.pods` file, shows what will change and saves the entries they approve. The final check is to export the saved history again and compare it with the original.
+
+The examples use JavaScript. The [Rust reader](docs/RUST.md) and the [file specification](SPEC.md) cover the same format. For a task you can hand to a developer, see the [integration brief](#integration-brief).
 
 ```mermaid
 flowchart TB
-    A("Open a copy"):::ink --> B("Review changes"):::focus
+    A("Validate file"):::ink --> B("Review changes"):::focus
     B --> C("Approve"):::ink
     B --> D("Cancel"):::ink
     C --> E("Save and verify"):::note
@@ -15,75 +17,17 @@ flowchart TB
     linkStyle default stroke:#858D9B,stroke-width:1.5px
 ```
 
-To run the examples locally, start with **Node.js 22 or later**. Extract the source ZIP or clone the repository. In the folder containing `cli.js`, run these commands. No package installation or account is required.
+## Validate a sample export
+
+The [sample file](examples/confirmed-start.pods) contains three days of fictional observations and one confirmed period start. The [white paper](publication/pods-white-paper.pdf) explains why recording a start separately matters (pages 38–39). The [guides and research data](README.md#research-and-reading) are included in this repository.
+
+Clone the repository or extract the source ZIP. In the folder containing `cli.js`, run the following command with **Node.js 22 or later**. No package installation is required.
 
 ```sh
-node cli.js --version
 node cli.js examples/confirmed-start.pods
 ```
 
-The first command prints `1.0.0`. The second reports three daily observations, one confirmed start and zero unchecked extensions. The file stays on your computer. [Troubleshooting](#troubleshooting) covers common errors.
-
-## Diary exercise
-
-Open the [fictional diary](examples/confirmed-start.pods). On November 5 the person recorded `flow: "none"` and `pms: false`. If you remove only `flow`, will the file still pass validation? Will the new tracker know what the person reported?
-
-Try it on a copy. Delete just `"flow": "none",` from the November 5 entry and run the same command with your copy’s filename. Then remove `pms` from that entry and check again. Keep the JSON syntax valid.
-
-```mermaid
-flowchart LR
-    A("No flow · PMS false"):::ink --> B("Remove flow"):::note
-    B --> C("Valid · PMS false"):::focus
-    C --> D("Remove PMS"):::note
-    D --> E("Invalid · Date only"):::ink
-    classDef ink fill:#1C2028,stroke:#505865,color:#F6F7FA,stroke-width:1px,rx:10,ry:10,font-weight:500,filter:none
-    classDef focus fill:#42192A,stroke:#FB5577,color:#FFE8EE,stroke-width:1px,rx:10,ry:10,font-weight:500,filter:none
-    classDef note fill:#292F39,stroke:#545D6D,color:#E1E6EF,stroke-width:1px,rx:10,ry:10,font-weight:500,filter:none
-    linkStyle default stroke:#858D9B,stroke-width:1.5px
-```
-
-**Check your answer.** Both the original and the first copy have three observations and one confirmed start. The copy loses the explicit no-flow answer. Removing `pms` as well makes the last row invalid because the date is its only field.
-
-A test that compares only row counts will miss the first change. The [optional Rust exercise](examples/diary.rs) automates both edits with `cargo run --locked --example diary`.
-
-## Integration brief
-
-Give a developer or coding agent this brief with the repository link or source ZIP. The paths below are relative to the repository root.
-
-```text
-Add PODS import and export to the existing app. Start with fictional data.
-
-Read SPEC.md, pods.schema.json and docs/COMPATIBILITY.md. Use format "p3"
-and version "1.0.0". Map the app’s stored fields to PODS and identify
-anything the app cannot preserve before changing storage.
-
-1. Validate examples/confirmed-start.pods locally. Keep local dates, missing
-   fields, empty lists and explicit false values distinct. Never infer a start
-   from flow. Preserve confirmed starts even on dates without a daily entry.
-2. Show a preview before writing. Require explicit approval and a decision
-   for each conflict. Reject any file the app cannot preserve. On failure,
-   leave existing records intact.
-3. Export from saved records, reopen the file and compare by date. Verify
-   three daily entries and one confirmed start on 2026-11-04. November 3
-   stays absent. November 5 retains flow "none" and pms false.
-4. Repeat with examples/hablist-transfer.pods. Keep the confirmed start on
-   December 3 even though that date has no daily observation.
-5. Compare each input in test/vectors.json with its expected schemaValid,
-   coreValid and starts results. Test retries,
-   cancellation and rollback. Report the commands, results and any limits.
-
-Use only fictional records in logs, prompts and test data.
-```
-
-## Run the storage example
-
-Use Node.js 24 for the [SQLite example](examples/sqlite-roundtrip.mjs). It uses the built-in `node:sqlite` module and fictional data. It needs no server or npm packages.
-
-```sh
-node examples/sqlite-roundtrip.mjs
-```
-
-The example creates a temporary database, simulates approval and exports the saved records after reopening SQLite. Look for three observations and one confirmed start. It also checks a [second transfer](examples/hablist-transfer.pods) with a confirmed start on December 3 and no daily observation on that date. Then it runs 13 shared cases. Four are saved and nine are refused by design. The [test guide](READINESS.md#local-storage-tests) explains each result.
+The reader checks the file locally and reports three daily observations, one confirmed start and zero unchecked extensions. It leaves your database untouched. See [troubleshooting](#troubleshooting) if the check fails.
 
 ## Use the reader in another application
 
@@ -164,6 +108,68 @@ assert.throws(() => confirmedPeriodStartDates(badStarts), /Invalid confirmed/);
 4. Read from storage and export again. Compare days by local date, including omitted fields, empty arrays and explicit `false`. Compare confirmed starts separately. The new export can have a different `exportedAt`.
 
 See the [SQLite field mapping](ARCHITECTURE.md) for an example. Run the [conformance tests](READINESS.md) to compare your results with the reference reader.
+
+## Run the storage example
+
+Use Node.js 24 for the [SQLite example](examples/sqlite-roundtrip.mjs). It uses the built-in `node:sqlite` module and fictional data. It needs no server or npm packages.
+
+```sh
+node examples/sqlite-roundtrip.mjs
+```
+
+The example creates a temporary database, simulates approval and exports the saved records after reopening SQLite. Look for three observations and one confirmed start. It also checks a [second transfer](examples/hablist-transfer.pods) with a confirmed start on December 3 and no daily observation on that date. Then it runs 13 shared cases. Four are saved and nine are refused by design. The [test guide](READINESS.md#local-storage-tests) explains each result.
+
+## Test for missing values
+
+A transfer can preserve every date and still lose a recorded answer. In the [sample export](examples/confirmed-start.pods), the person explicitly recorded no flow and no PMS on November 5. This test checks whether your app distinguishes a missing answer from a recorded one.
+
+1. Make a copy of the sample. Remove only `"flow": "none",` from the November 5 entry. Run `node cli.js` with the path to the copy.
+2. Remove `pms` from the same entry, leaving only the date. Keep the JSON syntax valid and run the check again.
+
+```mermaid
+flowchart LR
+    A("No flow · PMS false"):::ink --> B("Remove flow"):::note
+    B --> C("Valid · PMS false"):::focus
+    C --> D("Remove PMS"):::note
+    D --> E("Invalid · Date only"):::ink
+    classDef ink fill:#1C2028,stroke:#505865,color:#F6F7FA,stroke-width:1px,rx:10,ry:10,font-weight:500,filter:none
+    classDef focus fill:#42192A,stroke:#FB5577,color:#FFE8EE,stroke-width:1px,rx:10,ry:10,font-weight:500,filter:none
+    classDef note fill:#292F39,stroke:#545D6D,color:#E1E6EF,stroke-width:1px,rx:10,ry:10,font-weight:500,filter:none
+    linkStyle default stroke:#858D9B,stroke-width:1.5px
+```
+
+The first edit passes validation because `pms: false` is still an observation. The second fails because a date alone is insufficient. Compare each field after export to catch the lost flow value.
+
+The [optional Rust exercise](examples/diary.rs) automates both edits with `cargo run --locked --example diary`.
+
+## Integration brief
+
+Give a developer or coding agent this brief with the repository link or source ZIP. The paths below are relative to the repository root.
+
+```text
+Add PODS import and export to the existing app. Start with fictional data.
+
+Read SPEC.md, pods.schema.json and docs/COMPATIBILITY.md. Use format "p3"
+and version "1.0.0". Map the app’s stored fields to PODS and identify
+anything the app cannot preserve before changing storage.
+
+1. Validate examples/confirmed-start.pods locally. Keep local dates, missing
+   fields, empty lists and explicit false values distinct. Never infer a start
+   from flow. Preserve confirmed starts even on dates without a daily entry.
+2. Show a preview before writing. Require explicit approval and a decision
+   for each conflict. Reject any file the app cannot preserve. On failure,
+   leave existing records intact.
+3. Export from saved records, reopen the file and compare by date. Verify
+   three daily entries and one confirmed start on 2026-11-04. November 3
+   stays absent. November 5 retains flow "none" and pms false.
+4. Repeat with examples/hablist-transfer.pods. Keep the confirmed start on
+   December 3 even though that date has no daily observation.
+5. Compare each input in test/vectors.json with its expected schemaValid,
+   coreValid and starts results. Test retries,
+   cancellation and rollback. Report the commands, results and any limits.
+
+Use only fictional records in logs, prompts and test data.
+```
 
 ## Troubleshooting
 

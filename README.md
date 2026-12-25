@@ -4,16 +4,33 @@
   <a href="#quickstart">Quickstart</a> &nbsp; / &nbsp;
   <a href="SPEC.md">Specification</a> &nbsp; / &nbsp;
   <a href="QUICKSTART.md">Integration guide</a> &nbsp; / &nbsp;
+  <a href="publication/pods-white-paper.pdf">White paper</a> &nbsp; / &nbsp;
   <a href="#research-and-reading">Research and guides</a>
 </p>
 
 # PODS Framework
 
-The **Period Open Data Standard (PODS) 1.0** lets people move their period history between compatible apps in a single JSON file. Use the field definitions and test cases to build a tracker or add import and export to an existing app in any language.
+The **Period Open Data Standard (PODS) 1.0** defines a JSON file format for moving period history between apps. Someone switching trackers can export their selected records as a `.pods` file and import it into another compatible app.
+
+This repository includes the [file specification](SPEC.md), sample exports and [test cases](test/vectors.json). You can add PODS to an existing app in any language.
 
 ## Quickstart
 
-Open the [sample diary](examples/confirmed-start.pods). The person logged spotting on November 2 and marked November 4 as the start of their period. A tracker that counts spotting as day one would add two days to this cycle.
+The first step in an import is to validate the file someone selects. This example checks a [sample export](examples/confirmed-start.pods) that contains fictional period history. You can try it before connecting a database or building an import screen.
+
+Clone this repository or extract the source ZIP. With **Node.js 22 or later**, run this command from the folder containing `cli.js`. It runs locally without installing packages or saving records.
+
+```sh
+node cli.js examples/confirmed-start.pods
+```
+
+Expect **3 daily observations**, **1 confirmed start** and **0 unchecked extensions**. The start falls on one of the three recorded dates. The reader checked every extension in the file.
+
+Next, [connect the reader to your app](QUICKSTART.md#use-the-reader-in-another-application) or [run the import and export example](QUICKSTART.md#run-the-storage-example).
+
+## What the file preserves
+
+In this example, the person recorded spotting on November 2 and marked November 4 as the start of their period. An importer that treats spotting as day one shifts the start back two days. The [white paper](publication/pods-white-paper.pdf) shows how that changes the calculated cycle length (pages 38–39).
 
 ```mermaid
 flowchart LR
@@ -25,6 +42,8 @@ flowchart LR
     classDef note fill:#292F39,stroke:#545D6D,color:#E1E6EF,stroke-width:1px,rx:10,ry:10,font-weight:500,filter:none
     linkStyle default stroke:#858D9B,stroke-width:1.5px
 ```
+
+The `days` array holds what the person recorded on each date. The [confirmed starts](docs/COMPATIBILITY.md#confirmed-period-starts) extension stores day one separately. November 3 has no entry. On November 5 the person explicitly recorded no flow and no PMS.
 
 ```json
 {
@@ -54,20 +73,6 @@ flowchart LR
 }
 ```
 
-November 3 has no entry. On November 5, the person explicitly recorded no flow and no PMS. The [confirmed starts](docs/COMPATIBILITY.md#confirmed-period-starts) list tells the receiving app which date to use for day one.
-
-### Check the sample locally
-
-Clone this repository or extract the source ZIP. With Node.js 22 or later, run this command from the project folder. It reads the file locally without installing packages or saving records.
-
-```sh
-node cli.js examples/confirmed-start.pods
-```
-
-You should see **3 daily observations**, **1 confirmed start** and **0 unchecked extensions**.
-
-[What the result means](QUICKSTART.md#troubleshooting) · [Run the same check with Rust](docs/RUST.md#run-the-example)
-
 ## Import and export
 
 ```mermaid
@@ -96,19 +101,23 @@ Use [`p3`](docs/COMPATIBILITY.md#file-identifiers) as the format identifier. The
 
 ## Verify a round trip
 
-Import the [fictional transfer file](examples/hablist-transfer.pods), close and reopen your app, then export it again. Compare the saved values by date. You should have **three daily entries and two confirmed starts**. December 3 is a confirmed start with no daily entry. Keep that start date and leave its flow blank.
+The [second sample export](examples/hablist-transfer.pods) includes the next period start. Use it to [reproduce the comparison](docs/RESEARCH.md#reproduce-the-two-day-shift) from the white paper in your app.
+
+Import the second file, reopen your app and export the saved records. Compare the values by date. You should find **three daily entries and two confirmed starts**. The starts are November 4 and December 3, 29 days apart. December 3 has no daily entry. Preserve the start without inventing a flow value.
 
 [Run the SQLite example](QUICKSTART.md#run-the-storage-example) · [Map fields to storage](ARCHITECTURE.md) · [Test your implementation](READINESS.md) · [Integration brief](QUICKSTART.md#integration-brief)
 
 ## Research and reading
 
+The source ZIP includes the paper, both guides and the study data. For more publications and videos, visit [Alpha Health AI Research](https://www.alphahealth.one/research).
+
 | Resource | What you’ll find |
 | --- | --- |
 | [PODS white paper, v1.2 (PDF, 59 pages)](publication/pods-white-paper.pdf) | A comparison of ten trackers’ import and export documentation and two tests with fictional records. |
-| [Evidence and rerun bundle](publication/pods-evidence-v1.2.zip) | Source tables and fictional records for the white paper. Reproduce the experiments with Node.js 24 and six pinned public files. |
+| [Research data and code (ZIP)](publication/pods-evidence-v1.2.zip) | Source tables and fictional records for the white paper. Reproduce the experiments with Node.js 24 and six pinned public files. |
 | [Period Health Guide (PDF, 24 pages)](publication/pods-period-health-guide.pdf) | What to record in a cycle diary, how to read your entries and what to bring to a care visit. |
 | [Hablist Member Guide (PDF, 21 pages)](publication/hablist-member-guide.pdf) | Preview period tracking, Ask and trip planning in a Hablist test build. Pages 15–18 show how the transfer works in that build. |
-| [Research basis](docs/RESEARCH.md) | Sources for the field definitions and related standards. |
+| [Research behind PODS](docs/RESEARCH.md) | Sources for the field definitions and related standards. |
 
 The cover illustrates one possible 30-day cycle. The period overlaps the follicular phase. [Cycle timing varies](publication/pods-period-health-guide.pdf).
 
