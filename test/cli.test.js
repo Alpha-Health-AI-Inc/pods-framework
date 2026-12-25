@@ -18,7 +18,12 @@ test('README sample and expected output match the distributed CLI', () => {
   const result = run(fileURLToPath(new URL('../examples/confirmed-start.pods', import.meta.url)));
   assert.equal(result.status, 0);
   assert.match(readme, /```sh\nnode cli\.js examples\/confirmed-start\.pods\n```/);
-  assert.equal(result.stdout.trim(), /```text\n([\s\S]*?)```/.exec(readme)[1].trim());
+  const output = result.stdout.trim();
+  const expected = JSON.parse(input);
+  const days = expected.days.length;
+  const starts = expected.extensions[PERIOD_STARTS].dates.length;
+  assert.equal(output, `Valid PODS core ${VERSION}. Daily observations: ${days}. Confirmed starts: ${starts}. Unchecked extensions: 0.`);
+  assert.ok(readme.includes(`**${days} daily observations**, **${starts} confirmed start** and **0 unchecked extensions**`));
 });
 
 test('CLI rejects missing, malformed and oversized files without exposing input', async t => {

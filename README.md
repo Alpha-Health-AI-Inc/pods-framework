@@ -32,17 +32,29 @@ flowchart LR
   "version": "1.0.0",
   "exportedAt": "2026-11-09T12:00:00Z",
   "days": [
-    { "date": "2026-11-02", "flow": "spotting" },
-    { "date": "2026-11-04", "symptoms": ["cramps"] },
-    { "date": "2026-11-05", "flow": "none", "pms": false }
+    {
+      "date": "2026-11-02",
+      "flow": "spotting"
+    },
+    {
+      "date": "2026-11-04",
+      "symptoms": ["cramps"]
+    },
+    {
+      "date": "2026-11-05",
+      "flow": "none",
+      "pms": false
+    }
   ],
   "extensions": {
-    "org.alphahealth.pods.period-starts.v1": { "dates": ["2026-11-04"] }
+    "org.alphahealth.pods.period-starts.v1": {
+      "dates": ["2026-11-04"]
+    }
   }
 }
 ```
 
-The `p3` identifier comes from the [original format name](docs/COMPATIBILITY.md#file-identifiers). The `days` list holds what the person recorded. November 3 is missing because there was no entry. On November 5, the person explicitly recorded no flow and no PMS. The [confirmed starts](docs/COMPATIBILITY.md#confirmed-period-starts) list tells the receiving app which date to use for day one.
+November 3 has no entry. On November 5, the person explicitly recorded no flow and no PMS. The [confirmed starts](docs/COMPATIBILITY.md#confirmed-period-starts) list tells the receiving app which date to use for day one.
 
 ### Check the sample locally
 
@@ -52,9 +64,7 @@ Clone this repository or extract the source ZIP. With Node.js 22 or later, run t
 node cli.js examples/confirmed-start.pods
 ```
 
-```text
-Valid PODS core 1.0.0. Daily observations: 3. Confirmed starts: 1. Unchecked extensions: 0.
-```
+You should see **3 daily observations**, **1 confirmed start** and **0 unchecked extensions**.
 
 [What the result means](QUICKSTART.md#troubleshooting) · [Run the same check with Rust](docs/RUST.md#run-the-example)
 
@@ -82,7 +92,7 @@ flowchart LR
 | Rust | [Use the Rust library](docs/RUST.md#use-the-library) directly. |
 | Another language | Implement the [file specification](SPEC.md) using your JSON library. Check the [schema](pods.schema.json) and run the [shared test cases](test/vectors.json). |
 
-The schema checks the shape of the file. Your reader also needs to catch [duplicate keys, repeated dates and other errors](SPEC.md#conformance).
+Use [`p3`](docs/COMPATIBILITY.md#file-identifiers) as the format identifier. The schema checks the shape of the file. Your reader also needs to catch [duplicate keys, repeated dates and other errors](SPEC.md#conformance).
 
 ## Verify a round trip
 
