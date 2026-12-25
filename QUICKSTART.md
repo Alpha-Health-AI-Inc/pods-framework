@@ -1,6 +1,6 @@
 # Build a PODS importer and exporter
 
-Use the [Rust library or command](docs/RUST.md), follow the JavaScript example below, or implement the [specification](SPEC.md) directly.
+Your app collects observations and stores them in its own database. Use PODS when someone chooses to share those records or bring them into a new app. The examples here use JavaScript. You can also use the [Rust reader](docs/RUST.md) or implement the [specification](SPEC.md) directly.
 
 ```mermaid
 flowchart TB
@@ -15,7 +15,7 @@ flowchart TB
     linkStyle default stroke:#858D9B,stroke-width:1.5px
 ```
 
-For JavaScript, start with **Node.js 22 or later**. Extract the source ZIP or clone the repository. In the folder containing `cli.js`, run these commands. No package installation or account is required.
+To run the examples locally, start with **Node.js 22 or later**. Extract the source ZIP or clone the repository. In the folder containing `cli.js`, run these commands. No package installation or account is required.
 
 ```sh
 node cli.js --version
@@ -28,11 +28,7 @@ The first command prints `1.0.0`. The second reports three daily observations, o
 
 Open the [fictional diary](examples/confirmed-start.pods). On November 5 the person recorded `flow: "none"` and `pms: false`. If you remove only `flow`, will the file still pass validation? Will the new tracker know what the person reported?
 
-Run the [Rust exercise](examples/diary.rs) from the repository root with stable Cargo. It changes an in-memory copy.
-
-```sh
-cargo run --quiet --locked --example diary
-```
+Try it on a copy. Delete just `"flow": "none",` from the November 5 entry and run the same command with your copy’s filename. Then remove `pms` from that entry and check again. Keep the JSON syntax valid.
 
 ```mermaid
 flowchart LR
@@ -48,7 +44,7 @@ flowchart LR
 
 **Check your answer.** Both the original and the first copy have three observations and one confirmed start. The copy loses the explicit no-flow answer. Removing `pms` as well makes the last row invalid because the date is its only field.
 
-**Try it in your own language.** Repeat those two changes and compare the fields on November 5. A test that compares only row counts will miss the first change.
+A test that compares only row counts will miss the first change. The [optional Rust exercise](examples/diary.rs) automates both edits with `cargo run --locked --example diary`.
 
 ## Integration brief
 
@@ -70,7 +66,9 @@ anything the app cannot preserve before changing storage.
 3. Export from saved records, reopen the file and compare by date. Verify
    three daily entries and one confirmed start on 2026-11-04. November 3
    stays absent. November 5 retains flow "none" and pms false.
-4. Compare each input in test/vectors.json with its expected schemaValid,
+4. Repeat with examples/hablist-transfer.pods. Keep the confirmed start on
+   December 3 even though that date has no daily observation.
+5. Compare each input in test/vectors.json with its expected schemaValid,
    coreValid and starts results. Test retries,
    cancellation and rollback. Report the commands, results and any limits.
 
@@ -85,11 +83,26 @@ Use Node.js 24 for the [SQLite example](examples/sqlite-roundtrip.mjs). It uses 
 node examples/sqlite-roundtrip.mjs
 ```
 
-The example creates a temporary database, simulates approval and exports the saved records after reopening SQLite. Look for three observations and one confirmed start. It also runs 13 cases. Four are saved and nine are refused by design. The [test guide](READINESS.md#local-storage-tests) explains each result.
+The example creates a temporary database, simulates approval and exports the saved records after reopening SQLite. Look for three observations and one confirmed start. It also checks a [second transfer](examples/hablist-transfer.pods) with a confirmed start on December 3 and no daily observation on that date. Then it runs 13 shared cases. Four are saved and nine are refused by design. The [test guide](READINESS.md#local-storage-tests) explains each result.
 
 ## Use the reader in another application
 
-For a Node.js application, place `index.js`, `file.js`, `package.json` and `LICENSE` together in a `pods-framework` directory. Keep `index.d.ts` and `file.d.ts` for TypeScript. The included `package.json` selects ES modules. Import `readPODSFile` from `./pods-framework/file.js`. For other runtimes implement the [specification](SPEC.md) and run the [JSON cases](test/vectors.json).
+For JavaScript and TypeScript projects, copy `index.js`, `index.d.ts` and `LICENSE` into a `pods-framework` folder configured for ES modules. The core works with JSON text and objects. For Node.js file access, include `file.js` and `file.d.ts` as well. The repository’s `package.json` selects ES modules.
+
+| Task | Function |
+| --- | --- |
+| Read a file picked in a mobile or web app | Limit the input to 4 MiB before decoding as strict UTF-8. Pass the original text to `parsePODS(text)` from `index.js`. |
+| Read a local Node.js file | `await readPODSFile(path)` from `file.js` checks size and encoding and supports [earlier files](docs/COMPATIBILITY.md#earlier-files). |
+| Get confirmed day-one dates | `confirmedPeriodStartDates(document)` checks the start list. A date may have no daily observation. |
+| Create an export | Build the object from selected records. Call `validatePODS(document)` and check the extensions before encoding the result as UTF-8 JSON. |
+
+Keep Node’s filesystem module out of mobile and browser builds. Test the core in your target runtime, including Unicode notes. A separate command-line validator is optional.
+
+## Export for another app
+
+Build a new file from the person’s selected observations. Preserve explicit answers, including `false` and `"none"`. If a form filled a value by default, omit it unless you know the person chose it. Store confirmed starts independently of flow. A receiving app can then use the observations and start dates without knowing how the original app grouped them.
+
+Use [this fictional transfer](examples/hablist-transfer.pods) to test your importer. It contains daily entries for November 2, 4 and 5. The two confirmed starts are November 4 and December 3. Verify the Unicode note, the gap on November 3 and the December start with no daily entry. An app-specific backup can also hold storage metadata. Keep that backup separate. Never strip an unfamiliar extension from an incoming file to make it pass.
 
 ## Write and read a file
 
@@ -116,6 +129,7 @@ const history = validatePODS({
   ],
   extensions: { [PERIOD_STARTS]: { dates: ['2026-11-04'] } }
 });
+assert.deepEqual(confirmedPeriodStartDates(history), ['2026-11-04']);
 const directory = await mkdtemp(join(tmpdir(), 'pods-example-'));
 const path = join(directory, 'diary.pods');
 await writeFile(path, JSON.stringify(history), { mode: 0o600 });
@@ -161,7 +175,7 @@ See the [SQLite field mapping](ARCHITECTURE.md) for an example. Run the [conform
 | Invalid UTF-8, invalid JSON or file exceeds 4 MiB | Request a fresh UTF-8 JSON export, using a smaller date range if needed. Renaming a PDF, CSV or ZIP will not convert it. |
 | Duplicate date or JSON member | Correct the source export. Include one entry per local date and one value per field. Do not silently choose the last value. |
 | Invalid confirmed period start dates | Check that `dates` contains unique, valid `YYYY-MM-DD` strings. Keep confirmations separate from flow. |
-| Unchecked extensions | The CLI counted payloads it could not interpret. Stop before saving unless the app can preserve each payload. |
+| Unchecked extensions | Zero means the reader checked every extension present. A higher count means some payloads still need review. Stop before saving unless the app can preserve each one. |
 | Tests cannot find `ajv` | Run `npm ci` in the repository root before `npm test`. Only the test suite needs these packages. |
 
 Run `node cli.js --help` for usage. When checking a file, exit code `0` means the core document and any confirmed starts passed. Exit code `1` means the CLI could not read or validate the file. Reproduce failures with fictional data and keep personal histories out of logs, issue reports and coding prompts.

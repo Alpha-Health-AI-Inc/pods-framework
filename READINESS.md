@@ -1,6 +1,6 @@
 # Testing PODS 1.0
 
-Run `cargo test --locked` for the [Rust library and CLI](docs/RUST.md). Both readers use [test/vectors.json](test/vectors.json).
+Start with [13 fictional cases](test/vectors.json). Compare your reader’s results with the [expected outcomes](SPEC.md#check-an-implementation). You can run these cases in any language.
 
 Run the JavaScript suite from the repository root with Node.js 24. The CLI and core tests also run on Node.js 22. The SQLite test skips on versions below 24.
 
@@ -8,6 +8,8 @@ Run the JavaScript suite from the repository root with Node.js 24. The CLI and c
 npm ci
 npm test
 ```
+
+For the optional [Rust library and CLI](docs/RUST.md), run `cargo test --locked` with stable Rust.
 
 ## What the tests check
 

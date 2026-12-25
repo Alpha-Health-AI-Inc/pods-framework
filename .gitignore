@@ -7,5 +7,6 @@ node_modules/
 *.db*
 *.pods
 !examples/confirmed-start.pods
+!examples/hablist-transfer.pods
 
 /target/

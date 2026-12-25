@@ -2,7 +2,6 @@
 
 <p align="center">
   <a href="#quickstart">Quickstart</a> &nbsp; / &nbsp;
-  <a href="docs/RUST.md">Rust library</a> &nbsp; / &nbsp;
   <a href="SPEC.md">Specification</a> &nbsp; / &nbsp;
   <a href="QUICKSTART.md">Integration guide</a> &nbsp; / &nbsp;
   <a href="#research-and-reading">Research and guides</a>
@@ -10,41 +9,11 @@
 
 # PODS Framework
 
-**PODS (Period Open Data Standard)** is a JSON format for moving period history between apps. It keeps the dates people marked as the start of a period separate from the days they logged bleeding.
-
-In this 30-day example, the period falls within the follicular phase. Ovulation marks the transition to the luteal phase. [Cycle timing varies](publication/pods-period-health-guide.pdf). A `.pods` file carries the person’s entries without adding predicted dates.
-
-**Version 1.0** · [Rust source](rust/lib.rs) · [JavaScript and TypeScript](QUICKSTART.md#use-the-reader-in-another-application) · [JSON Schema](pods.schema.json) · [MIT license](LICENSE)
+The **Period Open Data Standard (PODS) 1.0** lets people move their period history between compatible apps in a single JSON file. Use the field definitions and test cases to build a tracker or add import and export to an existing app in any language.
 
 ## Quickstart
 
-Clone this repository or extract the source ZIP. From its root, run **either** command against the same [fictional diary](examples/confirmed-start.pods).
-
-**Rust** · Stable Rust and Cargo
-
-```sh
-cargo run --quiet --locked -- examples/confirmed-start.pods
-```
-
-**JavaScript** · Node.js 22 or later, no npm install needed
-
-```sh
-node cli.js examples/confirmed-start.pods
-```
-
-Both print the same summary without writing any records.
-
-```text
-Valid PODS core 1.0.0. Daily observations: 3. Confirmed starts: 1. Unchecked extensions: 0.
-```
-
-**Using another language?** [Call the Rust validator from your app](docs/RUST.md#call-from-another-language) or implement the [specification](SPEC.md) in your own language. Use the [13 shared cases](test/vectors.json) to check your reader. Your app can read and write PODS without installing Rust or Node.js.
-
-[Try the diary exercise](QUICKSTART.md#diary-exercise) · [Integration brief](QUICKSTART.md#integration-brief) · [Troubleshooting](QUICKSTART.md#troubleshooting)
-
-## Why portable history matters
-
-Imagine switching trackers in November. You logged spotting on Monday and marked Wednesday as the start of your period. If the new app treats the spotting as day one, it adds two days to that cycle.
+Open the [sample diary](examples/confirmed-start.pods). The person logged spotting on November 2 and marked November 4 as the start of their period. A tracker that counts spotting as day one would add two days to this cycle.
 
 ```mermaid
 flowchart LR
@@ -56,19 +25,6 @@ flowchart LR
     classDef note fill:#292F39,stroke:#545D6D,color:#E1E6EF,stroke-width:1px,rx:10,ry:10,font-weight:500,filter:none
     linkStyle default stroke:#858D9B,stroke-width:1.5px
 ```
-
-| Date | What you recorded | What the new app should keep |
-| --- | --- | --- |
-| Nov 2 | Spotting | A flow observation |
-| Nov 3 | No entry | A gap in the diary |
-| Nov 4 | Cramps and the start of your period | A confirmed start, with flow left blank |
-| Nov 5 | No flow and no PMS | Two explicit answers |
-
-PODS keeps start dates separate from daily observations. When a file contains only flow records, the importer leaves the start date unknown.
-
-## Read a PODS file
-
-Here is the complete [example file](examples/confirmed-start.pods). Notice that November 3 has no row.
 
 ```json
 {
@@ -86,41 +42,21 @@ Here is the complete [example file](examples/confirmed-start.pods). Notice that 
 }
 ```
 
-**Rust** · Run `cargo run --locked --example read` or [add the library to your project](docs/RUST.md#use-the-library).
+The `p3` identifier comes from the [original format name](docs/COMPATIBILITY.md#file-identifiers). The `days` list holds what the person recorded. November 3 is missing because there was no entry. On November 5, the person explicitly recorded no flow and no PMS. The [confirmed starts](docs/COMPATIBILITY.md#confirmed-period-starts) list tells the receiving app which date to use for day one.
 
-```rust
-fn main() -> Result<(), pods_framework::Error> {
-    let bytes = include_bytes!("confirmed-start.pods");
-    let history = pods_framework::parse(bytes)?;
-    assert_eq!(history.confirmed_starts()?, ["2026-11-04"]);
-    Ok(())
-}
+### Check the sample locally
+
+Clone this repository or extract the source ZIP. With Node.js 22 or later, run this command from the project folder. It reads the file locally without installing packages or saving records.
+
+```sh
+node cli.js examples/confirmed-start.pods
 ```
 
-**JavaScript** · Save this as `read.mjs` in the repository root and run `node read.mjs`.
-
-```js
-import { readPODSFile } from './file.js';
-import { confirmedPeriodStartDates } from './index.js';
-
-const history = await readPODSFile('examples/confirmed-start.pods');
-console.log(confirmedPeriodStartDates(history)); // [ '2026-11-04' ]
+```text
+Valid PODS core 1.0.0. Daily observations: 3. Confirmed starts: 1. Unchecked extensions: 0.
 ```
 
-`readPODSFile` checks the file size, UTF-8 encoding and core fields. `confirmedPeriodStartDates` checks the [optional extension](docs/COMPATIBILITY.md#confirmed-period-starts) and returns an empty array if it’s absent. See [version handling](docs/COMPATIBILITY.md#earlier-files) for older files.
-
-## File format
-
-Each file contains UTF-8 JSON for one person. Set `format` to `"p3"` and `version` to `"1.0.0"`. The `exportedAt` timestamp records when the app created the file. Keep each observation’s local date even if the person changes time zones.
-
-| Part | What it carries |
-| --- | --- |
-| `days` | Up to 5,000 unique local dates. Each row has at least one recorded field. |
-| `flow` | A self-reported code such as `spotting` or `heavy`. An explicit `none`, an omitted field and an absent day each carry a different meaning. |
-| Optional observations | `moods`, `symptoms`, `energyLevel`, `pms` and `notes`. Preserve an explicit `false` for PMS when the person actually recorded it. |
-| `extensions` | Optional namespaced data. `org.alphahealth.pods.period-starts.v1` carries confirmed period starts independently of flow. |
-
-Use the [schema](pods.schema.json) to check field types and allowed values. The [specification](SPEC.md#conformance) also requires checks for duplicate keys, repeated dates, file size and nesting depth.
+[What the result means](QUICKSTART.md#troubleshooting) · [Run the same check with Rust](docs/RUST.md#run-the-example)
 
 ## Import and export
 
@@ -136,28 +72,23 @@ flowchart LR
     linkStyle default stroke:#858D9B,stroke-width:1.5px
 ```
 
-1. **Validate the file.** Check the core fields and each extension your app understands.
-2. **Preview the import.** Show the date range, record count and conflicts. Stop if saving would discard a value.
-3. **Save after approval.** Check for new conflicts inside the transaction. Roll back the entire import if a write fails.
-4. **Export from storage.** Reopen the database and compare the exported observations and confirmed starts by date.
+1. **Export** the dates and fields the person selects. Keep each local date exactly as recorded. Leave out account IDs, app defaults and predictions.
+2. **Preview** the date range, entries and conflicts. Validate the file and stop if your app would lose a recorded value.
+3. **Save** the approved changes together. If a write fails, leave the original diary intact.
+
+| If you’re building with | Start here |
+| --- | --- |
+| JavaScript or TypeScript | [Read and write a file](QUICKSTART.md#use-the-reader-in-another-application) with the included reader and types. |
+| Rust | [Use the Rust library](docs/RUST.md#use-the-library) directly. |
+| Another language | Implement the [file specification](SPEC.md) using your JSON library. Check the [schema](pods.schema.json) and run the [shared test cases](test/vectors.json). |
+
+The schema checks the shape of the file. Your reader also needs to catch [duplicate keys, repeated dates and other errors](SPEC.md#conformance).
 
 ## Verify a round trip
 
-Run the [SQLite example](examples/sqlite-roundtrip.mjs) with **Node.js 24**. It uses a temporary database and the same file as the quickstart.
+Import the [fictional transfer file](examples/hablist-transfer.pods), close and reopen your app, then export it again. Compare the saved values by date. You should have **three daily entries and two confirmed starts**. December 3 is a confirmed start with no daily entry. Keep that start date and leave its flow blank.
 
-```sh
-node examples/sqlite-roundtrip.mjs
-```
-
-The example prints `Verified 3 observations and 1 confirmed start after reopening SQLite.` followed by the path to the exported file. It checks three details that are easy to lose during import.
-
-| Date | Expected result after export |
-| --- | --- |
-| November 3 | No entry |
-| November 4 | Cramps and a confirmed start, with `flow` omitted |
-| November 5 | `flow: "none"` and `pms: false` |
-
-The example also tests cancellation, repeated imports and rollback after a failed write. See [how to run the full suite](READINESS.md) or [map the fields to your database](ARCHITECTURE.md).
+[Run the SQLite example](QUICKSTART.md#run-the-storage-example) · [Map fields to storage](ARCHITECTURE.md) · [Test your implementation](READINESS.md) · [Integration brief](QUICKSTART.md#integration-brief)
 
 ## Research and reading
 
@@ -168,6 +99,8 @@ The example also tests cancellation, repeated imports and rollback after a faile
 | [Period Health Guide (PDF, 24 pages)](publication/pods-period-health-guide.pdf) | What to record in a cycle diary, how to read your entries and what to bring to a care visit. |
 | [Hablist Member Guide (PDF, 21 pages)](publication/hablist-member-guide.pdf) | Preview period tracking, Ask and trip planning in a Hablist test build. Pages 15–18 show how the transfer works in that build. |
 | [Research basis](docs/RESEARCH.md) | Sources for the field definitions and related standards. |
+
+The cover illustrates one possible 30-day cycle. The period overlaps the follicular phase. [Cycle timing varies](publication/pods-period-health-guide.pdf).
 
 The white paper’s version number identifies the publication. The [version 1 tests](READINESS.md#local-storage-tests) cover the file format in this repository.
 
@@ -181,4 +114,4 @@ Shakil Ahmed, Orgesa Istrefi, Elantra Jashari, Nikolina Buksa
 
 PODS files contain readable health information. Keep real exports out of logs, issues and pull requests. See [Security and privacy](SECURITY.md) for storage, consent and reporting guidance.
 
-To propose a change, include a fictional input, the expected result and a test. See [Contributing](CONTRIBUTING.md).
+To propose a change, include a fictional input, the expected result and a test. See [Contributing](CONTRIBUTING.md) and the [MIT license](LICENSE).

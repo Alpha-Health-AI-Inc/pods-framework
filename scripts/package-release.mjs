@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 const source=fileURLToPath(new URL('..',import.meta.url));
-const files=['.gitattributes','.gitignore','README.md','SPEC.md','QUICKSTART.md','ARCHITECTURE.md','CONTRIBUTING.md','SECURITY.md','READINESS.md','LICENSE','package.json','package-lock.json','index.js','index.d.ts','file.js','file.d.ts','cli.js','examples/sqlite-roundtrip.mjs','pods.schema.json','docs/COMPATIBILITY.md','docs/RESEARCH.md','examples/observations.json','examples/extension.json','examples/confirmed-start.pods','test/conformance.test.js','test/vectors.json','test/cli.test.js','test/validation-hardening.test.js','scripts/package-release.mjs'];
+const files=['.gitattributes','.gitignore','README.md','SPEC.md','QUICKSTART.md','ARCHITECTURE.md','CONTRIBUTING.md','SECURITY.md','READINESS.md','LICENSE','package.json','package-lock.json','index.js','index.d.ts','file.js','file.d.ts','cli.js','examples/sqlite-roundtrip.mjs','pods.schema.json','docs/COMPATIBILITY.md','docs/RESEARCH.md','examples/observations.json','examples/extension.json','examples/confirmed-start.pods','examples/hablist-transfer.pods','test/conformance.test.js','test/vectors.json','test/cli.test.js','test/validation-hardening.test.js','scripts/package-release.mjs'];
 // Include the artwork and documents linked from the publication README.
 files.push(
   'Cargo.toml', 'Cargo.lock', 'rust/lib.rs', 'rust/main.rs', 'rust/json.rs',

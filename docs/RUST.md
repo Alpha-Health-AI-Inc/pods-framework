@@ -1,6 +1,6 @@
 # Rust reader for PODS 1.0
 
-The library accepts the original bytes of a `.pods` file. The `pods` command checks a file or reads standard input. Both run locally. No Node.js installation is required.
+Use the [Rust source](../rust/lib.rs) in a native app or run the [command](../rust/main.rs) on a local file. The library accepts the original bytes of a `.pods` file. The `pods` command checks a file or reads standard input. Both run locally. No Node.js installation is required.
 
 ```mermaid
 flowchart LR
@@ -26,6 +26,17 @@ cargo test --locked
 ```
 
 The first build downloads the dependencies pinned in [Cargo.lock](../Cargo.lock). The example has three daily observations, one confirmed start and no unchecked extensions. The tests read the same [cases](../test/vectors.json) as the JavaScript reader.
+
+Run `cargo run --locked --example read` to try [this reader](../examples/read.rs) with the same sample.
+
+```rust
+fn main() -> Result<(), pods_framework::Error> {
+    let bytes = include_bytes!("confirmed-start.pods");
+    let history = pods_framework::parse(bytes)?;
+    assert_eq!(history.confirmed_starts()?, ["2026-11-04"]);
+    Ok(())
+}
+```
 
 ## Use the library
 

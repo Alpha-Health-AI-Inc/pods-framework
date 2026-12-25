@@ -52,17 +52,18 @@ If an earlier file contains another extension, use an adapter that understands i
 
 ## Hablist Calendar migration
 
-The Calendar importer bundled with the earlier reader accepts `0.1.0-draft.1` and rejects `1.0.0` at the version check. The table describes that importer. Its record groups are specific to Hablist.
+A Calendar backup can include record groups and form defaults used to restore Hablist’s own storage. For a transfer to another tracker, the exporter can build a separate file from the selected observations and confirmed starts. The [fictional transfer file](../examples/hablist-transfer.pods) demonstrates that mapping. It was generated with a prototype exporter.
 
-| Input to the earlier importer | Behavior |
+| Input | Calendar adapter with the earlier reader |
 | --- | --- |
-| Core observations with no extension | Creates one group per date, up to 500. Each day needs `moods`, `symptoms` and `pms`. |
-| `flow: "none"` | Rejects the import. Omitting this value would change its meaning. |
-| Confirmed starts or other extensions outside the two group formats below | Rejects the import. |
-| Notes | Rejects empty core notes, NUL characters and notes over 2,000 UTF-16 code units. |
-| Dates before `0100-01-01` or files with no record groups | Rejects the import. |
+| Version `1.0.0` | The adapter expects `0.1.0-draft.1` and rejects a different version. |
+| Observations without groups | Creates one group per date, up to 500. Each daily observation needs `moods`, `symptoms` and `pms`. |
+| Confirmed starts | A start may have no daily observation. Only a date in the confirmed starts list marks day one. |
+| `flow: "none"` | Rejects the file because storage cannot preserve that value. |
+| Other extensions | Accepts one of the two group formats below alongside confirmed starts. Rejects unsupported payloads. |
+| Notes and dates | Rejects empty core notes, NUL characters, notes over 2,000 UTF-16 code units and dates before `0100-01-01`. |
 
-When migrating an adapter, check both file versions, support confirmed starts independently of groups and store explicit no-flow entries separately from missing flow. Run the [storage tests](../READINESS.md#local-storage-tests) before enabling writes.
+When migrating an adapter, test both file versions. Preserve missing fields separately from empty lists, explicit `false` and explicit no-flow entries. Run the [storage tests](../READINESS.md#local-storage-tests) before enabling writes.
 
 ### Hablist record-groups v2
 
@@ -78,7 +79,7 @@ The `org.alphahealth.hablist.record-groups.v2` extension preserves how Calendar 
 Here, Calendar stored empty mood and symptom lists and a false PMS flag by default. The exporter omits those fields from `days` because it cannot attribute them to the person. A date containing only defaults appears in the extension alone.
 
 - `groups` contains up to 500 ordered groups. Each has a unique `startDate` and an ordered `dates` array. Empty groups are allowed. An optional `endDate` must be on or after `startDate`. An optional `cycleLength` is a stored integer from 0 through 2,147,483,647.
-- Each date in `days` or `defaults` belongs to exactly one group. Every grouped date must appear in at least one of those two places. The combined limit is 5,000 distinct dates.
+- Each date in `days` or `defaults` belongs to exactly one group. Every grouped date must appear in `days`, `defaults` or the confirmed starts list. Each confirmed start must belong to a group. The combined limit is 5,000 distinct dates.
 - `defaults` maps each date to a nonempty list of distinct field names. Restore `moods` and `symptoms` as `[]`, `pms` as `false` and `notes` as `""`. A field cannot appear as both a default and an observation for the same date.
 - Preserve a missing `pms` if neither source supplies it. Exclude internal record, account and tenant IDs. Apply the same access controls to groups and observations.
 

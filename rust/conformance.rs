@@ -9,6 +9,18 @@ fn sample() -> Value {
 }
 
 #[test]
+fn portable_export_keeps_a_start_without_a_daily_entry() {
+    let history = parse(include_bytes!("../examples/hablist-transfer.pods")).unwrap();
+    assert_eq!(history.unchecked_extensions(), 0);
+    assert_eq!(history.days().len(), 3);
+    assert_eq!(
+        history.confirmed_starts().unwrap(),
+        ["2026-11-04", "2026-12-03"]
+    );
+    assert!(history.days().iter().all(|day| day["date"] != "2026-12-03"));
+}
+
+#[test]
 fn shared_vectors() {
     let vectors: Vec<Value> = serde_json::from_str(include_str!("../test/vectors.json")).unwrap();
     for case in vectors {

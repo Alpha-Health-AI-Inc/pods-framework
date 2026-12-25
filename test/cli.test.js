@@ -17,6 +17,7 @@ test('README sample and expected output match the distributed CLI', () => {
   assert.deepEqual(JSON.parse(/```json\n([\s\S]*?)```/.exec(readme)[1]), JSON.parse(input));
   const result = run(fileURLToPath(new URL('../examples/confirmed-start.pods', import.meta.url)));
   assert.equal(result.status, 0);
+  assert.match(readme, /```sh\nnode cli\.js examples\/confirmed-start\.pods\n```/);
   assert.equal(result.stdout.trim(), /```text\n([\s\S]*?)```/.exec(readme)[1].trim());
 });
 
@@ -69,6 +70,7 @@ test('SQLite preserves absent extensions, an empty map and empty starts after re
       encoding: 'utf8', env: {...process.env, TMPDIR: temp, TMP: temp, TEMP: temp}
     });
     assert.equal(result.status, 0, result.stderr);
+    assert.match(result.stdout, /Verified the transfer file after reopening SQLite: 3 observations, 2 starts/);
     assert.match(result.stdout, /PASS extension presence after reopening SQLite/);
   } finally {
     rmSync(temp, {recursive: true, force: true});

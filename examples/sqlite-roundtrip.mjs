@@ -105,6 +105,25 @@ assert(!Object.hasOwn(oldState.days['2026-11-04'], 'flow'));
 assert.deepEqual(oldState.days['2026-11-05'], {flow:'none', pms:false});
 console.log('Verified 3 observations and 1 confirmed start after reopening SQLite.', dest);
 
+// A confirmed start can be the only entry for its date.
+const transfer = file('examples/hablist-transfer.pods');
+const transferPath = join(dir, 'transfer.sqlite');
+const receivingApp = createTracker(transferPath);
+preview(receivingApp, transfer).commit(true);
+receivingApp.close();
+const saved = new DatabaseSync(transferPath);
+try {
+  const returned = read(exportHistory(saved));
+  const input = read(transfer);
+  assert.deepEqual(returned.days, input.days);
+  assert.deepEqual(returned.extensions, input.extensions);
+  assert.deepEqual(confirmedPeriodStartDates(returned), ['2026-11-04', '2026-12-03']);
+  assert(!returned.days.some(day => day.date === '2026-12-03'));
+  console.log('Verified the transfer file after reopening SQLite: 3 observations, 2 starts.');
+} finally {
+  saved.close();
+}
+
 const vectors = JSON.parse(file('test/vectors.json'));
 let retained = 0, refused = 0;
 for (const v of vectors) {
