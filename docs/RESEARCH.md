@@ -26,7 +26,7 @@ All ten documented a calendar date, six described flow intensity, four described
 
 ## Why separate flow from a confirmed start?
 
-A file can tell a receiving app when someone logged bleeding without telling it which day they marked as the start of a period. [Read Your Body’s Clue import instructions](https://readyourbody.zendesk.com/hc/en-gb/articles/4402825050642-Clue-import-instructions) describe how its importer reconstructs starts from bleeding records.
+A tracker can record bleeding without recording which day someone marked as the start of a period. For example, when Read Your Body imports a Clue file, it can infer start dates from bleeding patterns. [Page 25 of the white paper](https://staging-www.alphahealth.one/pods/1.0/pods-white-paper.pdf#page=25) describes the import and cites Read Your Body’s instructions.
 
 PODS records the person’s choice in the [confirmed starts extension](COMPATIBILITY.md#confirmed-period-starts). The [example file](../examples/confirmed-start.pods) shows how a start can occur on a date with no flow value.
 
