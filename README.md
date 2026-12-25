@@ -143,6 +143,8 @@ The white paper’s version number identifies the publication. The [version 1 te
 
 Shakil Ahmed, Orgesa Istrefi, Elantra Jashari, Nikolina Buksa
 
+[Alpha Health AI](https://www.alphahealth.one/)
+
 ## Privacy and contributions
 
 PODS files contain readable health information. Keep real exports out of logs, issues and pull requests. See [Security and privacy](SECURITY.md) for storage, consent and reporting guidance.
