@@ -1,4 +1,4 @@
-![PODS Framework. A 30-day cycle illustration shows a period within the follicular phase, ovulation and the luteal phase.](assets/pods-cycle.png)
+![PODS Framework. A 30-day cycle illustration shows a period within the follicular phase, ovulation and the luteal phase.](assets/pods-cycle.png?raw=true)
 
 <p align="center">
   <a href="#quickstart">Quickstart</a> &nbsp; / &nbsp;
