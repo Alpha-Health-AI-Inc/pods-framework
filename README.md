@@ -134,7 +134,7 @@ The example also tests cancellation, repeated imports and rollback after a faile
 | [PODS white paper, v1.2 (PDF, 59 pages)](publication/pods-white-paper.pdf) | A comparison of ten trackers’ import and export documentation and two tests with fictional records. |
 | [Evidence and rerun bundle](publication/pods-evidence-v1.2.zip) | Source tables and fictional records for the white paper. Reproduce the experiments with Node.js 24 and six pinned public files. |
 | [Period Health Guide (PDF, 24 pages)](publication/pods-period-health-guide.pdf) | What to record in a cycle diary, how to read your entries and what to bring to a care visit. |
-| [Hablist Member Guide (PDF, 21 pages)](publication/hablist-member-guide.pdf) | Log a period, use Ask and plan a trip. Pages 15–18 explain file transfers in builds with PODS controls. |
+| [Hablist Member Guide (PDF, 21 pages)](publication/hablist-member-guide.pdf) | Preview period tracking, Ask and trip planning in a Hablist test build. Pages 15–18 show how the transfer works in that build. |
 | [Research basis](docs/RESEARCH.md) | Sources for the field definitions and related standards. |
 
 The white paper’s version number identifies the publication. The [version 1 tests](READINESS.md#local-storage-tests) cover the file format in this repository.
