@@ -1,4 +1,6 @@
-![PODS Framework. A 30-day cycle illustration shows a period within the follicular phase, ovulation and the luteal phase.](assets/pods-cycle.png?raw=true)
+<picture>
+  <img src="assets/pods-cycle.png?raw=1" alt="">
+</picture>
 
 <p align="center">
   <a href="#quickstart">Quickstart</a> &nbsp; / &nbsp;
@@ -12,7 +14,7 @@
 
 **PODS (Period Open Data Standard)** is a JSON format for moving period history between apps. It keeps the dates people marked as the start of a period separate from the days they logged bleeding.
 
-The illustration shows one possible 30-day cycle. [Cycle timing varies](publication/pods-period-health-guide.pdf). A `.pods` file carries recorded observations and leaves predictions to the app.
+In this 30-day example, the period falls within the follicular phase. Ovulation marks the transition to the luteal phase. [Cycle timing varies](publication/pods-period-health-guide.pdf). PODS stores what the person recorded, including days when they explicitly logged no flow.
 
 **Version 1.0** · [Rust](docs/RUST.md) · [JavaScript and TypeScript](QUICKSTART.md#use-the-reader-in-another-application) · [JSON Schema](pods.schema.json) · [MIT license](LICENSE)
 
