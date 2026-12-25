@@ -1,8 +1,10 @@
 # Contributing to PODS
 
-Use fictional data in issues, examples and tests. See [Security and privacy](SECURITY.md) for sensitive reports.
+Anyone can fork PODS and run the conformance tests. Only repository collaborators can open pull requests. Issues are disabled.
 
-## Report a compatibility problem
+Use fictional data in examples and tests. Follow the [security reporting instructions](SECURITY.md#vulnerability-reports) to report a vulnerability privately.
+
+## Reproduce a compatibility problem
 
 ```mermaid
 flowchart LR
@@ -17,7 +19,7 @@ flowchart LR
     linkStyle default stroke:#858D9B,stroke-width:1.5px
 ```
 
-Include the smallest file that reproduces the issue, the reader and writer versions, the expected result and the actual result. For example, if a missing `flow` becomes `"none"` after import, show both the input and the re-exported day.
+Record the reader and writer versions, the expected result and the actual result. Include the smallest fictional file that reproduces the issue. For example, if a missing `flow` becomes `"none"` after import, show both the input and the re-exported day.
 
 ## Propose a change
 
