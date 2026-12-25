@@ -2,6 +2,19 @@
 
 The library accepts the original bytes of a `.pods` file. The `pods` command checks a file or reads standard input. Both run locally. No Node.js installation is required.
 
+```mermaid
+flowchart LR
+A["Rust app"]:::file --> B["parse(bytes)"]:::keep
+    B --> C["Parsed records"]:::keep
+    D["Other language"]:::file --> E["pods --json -"]:::record
+    E --> F["Exit status and counts"]:::record
+    classDef record fill:#fae4eb,color:#67213c,stroke:#cf7292
+    classDef file fill:#e1eefb,color:#163a5c,stroke:#7ca7c9
+    classDef keep fill:#d9f1e7,color:#144839,stroke:#60a48a
+```
+
+Use the library when you need the records. Use the command when you only need to check a file.
+
 ## Run the example
 
 From the repository root with stable Rust and Cargo installed, run

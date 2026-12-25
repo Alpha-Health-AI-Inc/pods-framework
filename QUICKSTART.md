@@ -2,6 +2,17 @@
 
 Use the [Rust library or command](docs/RUST.md), follow the JavaScript example below, or implement the [specification](SPEC.md) directly.
 
+```mermaid
+flowchart LR
+A["Open the file"]:::file --> B["Preview changes"]:::file
+    B -->|Approved| C["Save together"]:::keep
+    B -->|Cancelled| X["Keep existing records"]:::record
+    C --> D["Reopen and compare"]:::keep
+    classDef record fill:#fae4eb,color:#67213c,stroke:#cf7292
+    classDef file fill:#e1eefb,color:#163a5c,stroke:#7ca7c9
+    classDef keep fill:#d9f1e7,color:#144839,stroke:#60a48a
+```
+
 For JavaScript, start with **Node.js 22 or later**. Extract the source ZIP or clone the repository. In the folder containing `cli.js`, run these commands. No package installation or account is required.
 
 ```sh
@@ -10,6 +21,29 @@ node cli.js examples/confirmed-start.pods
 ```
 
 The first command prints `1.0.0`. The second reports three daily observations, one confirmed start and zero unchecked extensions. The file stays on your computer. [Troubleshooting](#troubleshooting) covers common errors.
+
+## Diary exercise
+
+Open the [fictional diary](examples/confirmed-start.pods). On November 5 the person recorded `flow: "none"` and `pms: false`. If you remove only `flow`, will the file still pass validation? Will the new tracker know what the person reported?
+
+Run the [Rust exercise](examples/diary.rs) from the repository root with stable Cargo. It changes an in-memory copy.
+
+```sh
+cargo run --quiet --locked --example diary
+```
+
+```mermaid
+flowchart LR
+A["No flow · PMS false"]:::keep -->|Remove flow| B["Valid · PMS false"]:::file
+    B -->|Remove PMS| C["Invalid · Date alone"]:::record
+    classDef record fill:#fae4eb,color:#67213c,stroke:#cf7292
+    classDef file fill:#e1eefb,color:#163a5c,stroke:#7ca7c9
+    classDef keep fill:#d9f1e7,color:#144839,stroke:#60a48a
+```
+
+**Check your answer.** Both the original and the first copy have three observations and one confirmed start. The copy loses the explicit no-flow answer. Removing `pms` as well makes the last row invalid because the date is its only field.
+
+**Try it in your own language.** Repeat those two changes and compare the fields on November 5. A test that compares only row counts will miss the first change.
 
 ## Integration brief
 

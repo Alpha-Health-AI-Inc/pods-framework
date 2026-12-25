@@ -1,5 +1,21 @@
 # Research behind PODS
 
+## What do trackers document?
+
+We reviewed the instructions for ten period trackers. For each field, we counted how many trackers had documentation that described recording it.
+
+```mermaid
+xychart-beta
+    title "Selected fields documented across 10 trackers"
+    x-axis ["Date", "Flow intensity", "Spotting", "Energy", "Start marker"]
+    y-axis "Trackers" 0 --> 10
+    bar [10, 6, 4, 3, 2]
+```
+
+All ten documented a calendar date, six described flow intensity, four described spotting, three described energy and two described an explicit start marker. We found no documentation for an explicit no-bleeding entry in the materials reviewed. A missing description leaves support unknown.
+
+**Reproduce the chart.** In [the evidence bundle](../publication/pods-evidence-v1.2.zip), group `logging.csv` by `field` and count rows marked `T`. The chart shows five of the fourteen fields. The table covers recording behavior. See `routes.csv` for transfer results.
+
 ## Why separate flow from a confirmed start?
 
 A file can tell a receiving app when someone logged bleeding without telling it which day they marked as the start of a period. [Read Your Body’s Clue import instructions](https://readyourbody.zendesk.com/hc/en-gb/articles/4402825050642-Clue-import-instructions) describe how its importer reconstructs starts from bleeding records.

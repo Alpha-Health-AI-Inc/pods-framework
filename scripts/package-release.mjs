@@ -10,7 +10,7 @@ const files=['.gitattributes','.gitignore','README.md','SPEC.md','QUICKSTART.md'
 // Include the artwork and documents linked from the publication README.
 files.push(
   'Cargo.toml', 'Cargo.lock', 'rust/lib.rs', 'rust/main.rs', 'rust/json.rs',
-  'rust/conformance.rs', 'docs/RUST.md', 'assets/pods-cycle.png', 'examples/read.rs',
+  'rust/conformance.rs', 'docs/RUST.md', 'assets/pods-cycle.png', 'examples/read.rs', 'examples/diary.rs',
   'assets/pods-framework-cover.png', 'assets/pods-framework-cover-dark.png',
   'assets/period-history.png', 'assets/period-history-dark.png',
   'assets/import-flow.png', 'assets/import-flow-dark.png',

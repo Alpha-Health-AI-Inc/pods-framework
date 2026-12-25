@@ -6,6 +6,18 @@ Write `"format": "p3"` and `"version": "1.0.0"`. The identifier `p3` comes from 
 
 ## Choosing a reader
 
+```mermaid
+flowchart LR
+A{"File version"} -->|1.0.0| B["Rust or JavaScript"]:::keep
+    A -->|0.1.0-draft.1| C["JavaScript converter"]:::file
+    A -->|Unknown| D["Reject"]:::record
+    C -->|Supported| E["Convert a copy"]:::keep
+    C -->|Unsupported| D
+    classDef record fill:#fae4eb,color:#67213c,stroke:#cf7292
+    classDef file fill:#e1eefb,color:#163a5c,stroke:#7ca7c9
+    classDef keep fill:#d9f1e7,color:#144839,stroke:#60a48a
+```
+
 | Input | Function | Checks |
 | --- | --- | --- |
 | Version 1 bytes in Rust | [`pods_framework::parse(bytes)`](RUST.md#use-the-library) | Size, encoding, duplicate keys and core fields |

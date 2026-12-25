@@ -4,6 +4,18 @@ Use fictional data in issues, examples and tests. See [Security and privacy](SEC
 
 ## Report a compatibility problem
 
+```mermaid
+flowchart LR
+A["Flow field absent"]:::file --> B["Import and export"]
+    B --> C["Field stays absent"]:::keep
+    B --> D["Field becomes none"]:::record
+    C --> E["Meaning preserved"]:::keep
+    D --> F["Report a mismatch"]:::record
+    classDef record fill:#fae4eb,color:#67213c,stroke:#cf7292
+    classDef file fill:#e1eefb,color:#163a5c,stroke:#7ca7c9
+    classDef keep fill:#d9f1e7,color:#144839,stroke:#60a48a
+```
+
 Include the smallest file that reproduces the issue, the reader and writer versions, the expected result and the actual result. For example, if a missing `flow` becomes `"none"` after import, show both the input and the re-exported day.
 
 ## Propose a change

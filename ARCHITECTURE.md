@@ -2,6 +2,19 @@
 
 The [SQLite example](examples/sqlite-roundtrip.mjs) stores daily entries and confirmed starts in separate tables. A person can mark day one without logging a flow value or creating a daily entry.
 
+```mermaid
+flowchart LR
+A["Nov 4"]:::file --> B["Cramps"]:::record
+    A --> C["Start marked"]:::keep
+    B --> D[("diary")]:::record
+    C --> E[("day_one")]:::keep
+    D --> F["Export by local date"]:::file
+    E --> F
+    classDef record fill:#fae4eb,color:#67213c,stroke:#cf7292
+    classDef file fill:#e1eefb,color:#163a5c,stroke:#7ca7c9
+    classDef keep fill:#d9f1e7,color:#144839,stroke:#60a48a
+```
+
 | PODS value | SQLite representation | Export rule |
 | --- | --- | --- |
 | `days[].date` | `diary.local_day`, a text primary key | Return the original calendar date. |

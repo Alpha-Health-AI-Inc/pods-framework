@@ -20,6 +20,17 @@ npm test
 
 ## Local storage tests
 
+```mermaid
+pie showData
+    title SQLite example · 13 expected outcomes
+    "Saved and exported" : 4
+    "Invalid core" : 7
+    "Invalid start dates" : 1
+    "Unsupported extension" : 1
+```
+
+All nine refusals protect existing records. A test passes when the importer makes the expected decision.
+
 Run `node examples/sqlite-roundtrip.mjs`. The example first compares the [sample file](examples/confirmed-start.pods) with an export from a reopened database. It then checks all 13 [test cases](test/vectors.json).
 
 | Expected behavior | Cases | Reason |

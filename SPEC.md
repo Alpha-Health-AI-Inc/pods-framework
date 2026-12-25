@@ -1,7 +1,25 @@
 # PODS 1.0 specification
 
-The **Period Open Data Standard** defines a JSON file for exchanging recorded period history between apps. Version 1 files use `"version": "1.0.0"`. The schema is
-[pods.schema.json](pods.schema.json). MUST indicates a requirement. MUST NOT indicates a prohibition. SHOULD indicates a recommendation. MAY marks an optional behavior.
+The **Period Open Data Standard** defines how apps exchange a recorded period history in one JSON file.
+
+```mermaid
+flowchart LR
+P[".pods file"]:::file --> H["File details"]:::file
+    P --> D["days"]:::record
+    P -. optional .-> X["extensions"]:::keep
+    H --> V["IDs and export time"]
+    D --> O["Nov 4 · Cramps"]
+    X --> S["Nov 4 · Confirmed start"]
+    classDef record fill:#fae4eb,color:#67213c,stroke:#cf7292
+    classDef file fill:#e1eefb,color:#163a5c,stroke:#7ca7c9
+    classDef keep fill:#d9f1e7,color:#144839,stroke:#60a48a
+```
+
+The [sample file](examples/confirmed-start.pods) records cramps and a confirmed start on November 4. The two records share a date. Either can exist alone.
+
+[JSON Schema](pods.schema.json) · [Test cases](test/vectors.json) · [Compatibility](docs/COMPATIBILITY.md)
+
+**Reading the rules.** MUST and MUST NOT are requirements. SHOULD marks a recommendation. MAY marks an option.
 
 ## Envelope and observations
 
@@ -22,6 +40,8 @@ Only the following top-level fields are allowed. All except `extensions` are req
 | `days` | Up to 5,000 daily objects. An empty history is valid |
 | `extensions` | Optional map of up to 32 namespaced JSON objects |
 
+### Daily observations
+
 A daily object requires `date` (`YYYY-MM-DD`, a real calendar date) and at least
 one recorded field. Dates MUST be unique in the file. Array order is not meaningful.
 A calendar date is not midnight UTC and MUST NOT shift when crossing timezones.
@@ -35,17 +55,31 @@ A calendar date is not midnight UTC and MUST NOT shift when crossing timezones.
 | `pms` | Explicit self-report of PMS (`true` or `false`), not a clinical assessment |
 | `notes` | Optional text, at most 2,000 Unicode scalar values, without unpaired surrogates. Notes may identify the person |
 
-The `ovulation` symptom code describes a person's logged label, not a confirmed
-ovulation event. `none` cannot coexist with another symptom. Empty arrays mean an
-explicit empty selection, not proof that no symptom occurred. Absent fields mean
-unknown/not recorded. Consumers MUST NOT turn absent values into negative findings.
-Null values, unsupported core fields, codes and duplicate selection codes are rejected.
-A note MUST contain well-formed Unicode. Readers MUST reject an unpaired surrogate, including one written as a JSON escape. A valid surrogate pair represents one scalar value.
-Repeated JSON member names (including escaped equivalents) are rejected before decoding.
-Predictions, diagnoses, fertility confirmations and inferred cycle boundaries MUST NOT
-be written as recorded observations.
+### Missing and explicit values
+
+- An absent field means unknown. Consumers MUST NOT turn it into a negative finding.
+- An empty array records an empty selection. It does not establish that the person experienced no symptoms.
+- The `ovulation` code is a label the person logged. It does not confirm ovulation.
+- Readers MUST reject null core fields, unknown fields or codes, duplicate selection codes and `none` combined with any other symptom.
+- Predictions, diagnoses, fertility confirmations and inferred cycle boundaries MUST NOT be written as recorded observations.
+
+### JSON input
+
+Readers MUST reject repeated member names, including escaped equivalents, before a decoder can overwrite them. Notes MUST contain well-formed Unicode. Reject unpaired surrogates, including JSON escapes. A valid surrogate pair counts as one scalar value.
 
 ## Conformance
+
+```mermaid
+flowchart LR
+A["Original bytes"]:::file --> B{"Core valid?"}
+    B -->|Yes| C{"All fields preserved?"}
+    B -->|No| X["Stop before writing"]:::record
+    C -->|No| X
+    C -->|Yes| D["Preview for approval"]:::keep
+    classDef record fill:#fae4eb,color:#67213c,stroke:#cf7292
+    classDef file fill:#e1eefb,color:#163a5c,stroke:#7ca7c9
+    classDef keep fill:#d9f1e7,color:#144839,stroke:#60a48a
+```
 
 A reader MUST reject an invalid core file before writing records. An exporter MUST emit a valid core file. An importer can reject a valid file if its storage cannot preserve a recorded value.
 
@@ -56,6 +90,8 @@ A reader MUST reject an invalid core file before writing records. An exporter MU
 | `flow` is `"none"` | Accept | Preserve the explicit value or refuse the import |
 | Unknown, well-formed extension | Accept | Retain the payload unchanged or refuse the import |
 | Repeated date in the confirmed-starts extension | Accept at the core layer | Reject when interpreting the extension |
+
+### Check an implementation
 
 Use the [language-independent test cases](test/vectors.json) to compare implementations. Each case has an `input` document and two expected booleans. `schemaValid` covers Draft 7 with formats enabled. `coreValid` adds semantic checks. For valid core documents, `starts` gives the expected confirmed dates in input order, or `null` if the extension reader must reject the payload. Tests for duplicate JSON keys require raw text and are separate.
 
@@ -74,6 +110,8 @@ JSON object. They reject unsupported content, perform no normalization and make 
 network calls. The validator returns the original object. It neither clones nor freezes
 it. Keep records unchanged between preview and commit. Extension payloads
 are structurally checked but their domain meanings are not certified.
+
+### Import and export rules
 
 Importers MUST preview what they will retain and reject an unsupported extension or
 preserve it without changing its meaning. They MUST NOT silently discard unknown

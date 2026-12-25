@@ -2,3 +2,6 @@
 *.pdf binary
 *.png binary
 *.zip binary
+
+# Identify the native reader and examples in GitHub language statistics.
+*.rs linguist-language=Rust

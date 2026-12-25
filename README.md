@@ -1,12 +1,12 @@
 <picture>
-  <img src="assets/pods-cycle.png?raw=1" alt="">
+  <img src="assets/pods-cycle.png?raw=1" alt="PODS · An illustrated 30-day cycle">
 </picture>
 
 <p align="center">
   <a href="#quickstart">Quickstart</a> &nbsp; / &nbsp;
+  <a href="docs/RUST.md">Rust library</a> &nbsp; / &nbsp;
   <a href="SPEC.md">Specification</a> &nbsp; / &nbsp;
   <a href="QUICKSTART.md">Integration guide</a> &nbsp; / &nbsp;
-  <a href="docs/COMPATIBILITY.md">Compatibility</a> &nbsp; / &nbsp;
   <a href="#research-and-reading">Research and guides</a>
 </p>
 
@@ -42,11 +42,21 @@ Valid PODS core 1.0.0. Daily observations: 3. Confirmed starts: 1. Unchecked ext
 
 **Using another language?** [Call the Rust validator from your app](docs/RUST.md#call-from-another-language) or implement the [specification](SPEC.md) in your own language. Use the [13 shared cases](test/vectors.json) to check your reader. Your app can read and write PODS without installing Rust or Node.js.
 
-[Integration brief for developers and coding agents](QUICKSTART.md#integration-brief) · [Troubleshooting](QUICKSTART.md#troubleshooting)
+[Try the diary exercise](QUICKSTART.md#diary-exercise) · [Integration brief](QUICKSTART.md#integration-brief) · [Troubleshooting](QUICKSTART.md#troubleshooting)
 
 ## Why portable history matters
 
 Imagine switching trackers in November. You logged spotting on Monday and marked Wednesday as the start of your period. If the new app treats the spotting as day one, it adds two days to that cycle.
+
+```mermaid
+flowchart LR
+A["Nov 2 · Spotting"]:::record --> B["Nov 3 · No entry"]:::file
+    B --> C["Nov 4 · Day one"]:::keep
+    C --> D["Nov 5 · No flow"]:::record
+    classDef record fill:#fae4eb,color:#67213c,stroke:#cf7292
+    classDef file fill:#e1eefb,color:#163a5c,stroke:#7ca7c9
+    classDef keep fill:#d9f1e7,color:#144839,stroke:#60a48a
+```
 
 | Date | What you recorded | What the new app should keep |
 | --- | --- | --- |
@@ -114,6 +124,24 @@ Each file contains UTF-8 JSON for one person. Set `format` to `"p3"` and `versio
 Use the [schema](pods.schema.json) to check field types and allowed values. The [specification](SPEC.md#conformance) also requires checks for duplicate keys, repeated dates, file size and nesting depth.
 
 ## Import and export
+
+```mermaid
+sequenceDiagram
+    participant A as Original tracker
+    actor U as Person
+    participant B as New tracker
+    A->>U: Export selected records
+    U->>B: Open the .pods file
+    B->>B: Check dates and fields
+    B-->>U: Show conflicts and missing values
+    alt Approve
+        U->>B: Confirm the transfer
+        B->>B: Save and verify
+    else Cancel
+        U->>B: Cancel the transfer
+        B->>B: Leave records unchanged
+    end
+```
 
 1. **Validate the file.** Check the core fields and each extension your app understands.
 2. **Preview the import.** Show the date range, record count and conflicts. Stop if saving would discard a value.
