@@ -9,8 +9,8 @@ Include the smallest file that reproduces the issue, the reader and writer versi
 ## Propose a change
 
 1. Identify the rule in the [specification](SPEC.md) and describe what existing readers will do with the new data.
-2. Add passing and failing examples. Keep the schema, reader, TypeScript types and documentation in sync.
-3. Run `npm ci` and `npm test` on Node.js 24 to include the SQLite tests. Include the Node.js version and [test results](READINESS.md) in your pull request.
+2. Add passing and failing examples. Keep the schema, Rust and JavaScript readers, TypeScript types and documentation in sync.
+3. Run `cargo test --locked` with stable Rust. Run `npm ci` and `npm test` on Node.js 24 to include the SQLite tests. Include the Node.js version and [test results](READINESS.md) in your pull request.
 
 For an extension, document the namespace owner, version, units, missing values, privacy implications and expected round trip. Breaking changes require a migration plan and review by another implementer.
 

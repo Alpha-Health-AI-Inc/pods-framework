@@ -1,9 +1,4 @@
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/pods-framework-cover-dark.png">
-    <img src="assets/pods-framework-cover.png" alt="PODS Framework by Alpha Health AI. A file format for moving period history between apps." width="100%">
-  </picture>
-</p>
+![PODS Framework. A 30-day cycle illustration shows a period within the follicular phase, ovulation and the luteal phase.](assets/pods-cycle.png)
 
 <p align="center">
   <a href="#quickstart">Quickstart</a> &nbsp; / &nbsp;
@@ -15,46 +10,54 @@
 
 # PODS Framework
 
-Moving to a new period tracker often means entering years of history again. Even if the old app exports a file, the new one needs to know what each entry means.
+**PODS (Period Open Data Standard)** is a JSON format for moving period history between apps. It keeps the dates people marked as the start of a period separate from the days they logged bleeding.
 
-**PODS (Period Open Data Standard)** gives apps a shared JSON format for period history. A person can export a `.pods` file from one compatible app, review the entries in another and choose what to import.
+The illustration shows one possible 30-day cycle. [Cycle timing varies](publication/pods-period-health-guide.pdf). A `.pods` file carries recorded observations and leaves predictions to the app.
 
-This repository includes the [specification](SPEC.md), [JSON Schema](pods.schema.json), a JavaScript reader with TypeScript definitions and [test cases](test/vectors.json) for implementations in any language.
-
-**Version 1.0** · [Integration guide](QUICKSTART.md) · [Test suite](READINESS.md) · [MIT license](LICENSE)
+**Version 1.0** · [Rust](docs/RUST.md) · [JavaScript and TypeScript](QUICKSTART.md#use-the-reader-in-another-application) · [JSON Schema](pods.schema.json) · [MIT license](LICENSE)
 
 ## Quickstart
 
-Download and extract the source ZIP, then open a terminal in the folder containing `cli.js`. With **Node.js 22 or later**, validate a fictional history without installing dependencies.
+Clone this repository or extract the source ZIP. From its root, run **either** command against the same [fictional diary](examples/confirmed-start.pods).
+
+**Rust** · Stable Rust and Cargo
+
+```sh
+cargo run --quiet --locked -- examples/confirmed-start.pods
+```
+
+**JavaScript** · Node.js 22 or later, no npm install needed
 
 ```sh
 node cli.js examples/confirmed-start.pods
 ```
 
-Expected output
+Both print the same summary without writing any records.
 
 ```text
 Valid PODS core 1.0.0. Daily observations: 3. Confirmed starts: 1. Unchecked extensions: 0.
 ```
 
-The CLI reads the file locally and writes nothing. [Troubleshooting](QUICKSTART.md#troubleshooting) explains the error messages.
+**Using another language?** [Call the Rust validator from your app](docs/RUST.md#call-from-another-language) or implement the [specification](SPEC.md) in your own language. Use the [13 shared cases](test/vectors.json) to check your reader. Your app can read and write PODS without installing Rust or Node.js.
 
-To add PODS to an app, follow the [integration guide](QUICKSTART.md). For a coding agent, send the repository link and the [integration brief](QUICKSTART.md#integration-brief). Use only fictional records in prompts and tests.
+[Integration brief for developers and coding agents](QUICKSTART.md#integration-brief) · [Troubleshooting](QUICKSTART.md#troubleshooting)
 
 ## Why portable history matters
 
-Someone logs spotting on Monday and marks Wednesday as the first day of their period. An app that counts Monday as day one adds two days to the interval before the next period.
+Imagine switching trackers in November. You logged spotting on Monday and marked Wednesday as the start of your period. If the new app treats the spotting as day one, it adds two days to that cycle.
 
-PODS stores the observation and the confirmed start separately. If the original file contains only bleeding records, the importer leaves the start date unknown.
+| Date | What you recorded | What the new app should keep |
+| --- | --- | --- |
+| Nov 2 | Spotting | A flow observation |
+| Nov 3 | No entry | A gap in the diary |
+| Nov 4 | Cramps and the start of your period | A confirmed start, with flow left blank |
+| Nov 5 | No flow and no PMS | Two explicit answers |
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/period-history-dark.png">
-  <img src="assets/period-history.png" alt="Fictional diary. November 2 is recorded spotting, November 3 has no record, and November 4 is explicitly confirmed as day one. PODS keeps the three meanings distinct." width="100%">
-</picture>
+PODS keeps start dates separate from daily observations. When a file contains only flow records, the importer leaves the start date unknown.
 
 ## Read a PODS file
 
-In this [example](examples/confirmed-start.pods), the person recorded cramps on November 4 and marked it as day one. They left flow blank that day. On November 5 they explicitly recorded no flow.
+Here is the complete [example file](examples/confirmed-start.pods). Notice that November 3 has no row.
 
 ```json
 {
@@ -72,7 +75,18 @@ In this [example](examples/confirmed-start.pods), the person recorded cramps on 
 }
 ```
 
-To read confirmed starts, save this as `read.mjs` in the repository root and run `node read.mjs`.
+**Rust** · Run `cargo run --locked --example read` or [add the library to your project](docs/RUST.md#use-the-library).
+
+```rust
+fn main() -> Result<(), pods_framework::Error> {
+    let bytes = include_bytes!("confirmed-start.pods");
+    let history = pods_framework::parse(bytes)?;
+    assert_eq!(history.confirmed_starts()?, ["2026-11-04"]);
+    Ok(())
+}
+```
+
+**JavaScript** · Save this as `read.mjs` in the repository root and run `node read.mjs`.
 
 ```js
 import { readPODSFile } from './file.js';
@@ -98,11 +112,6 @@ Each file contains UTF-8 JSON for one person. Set `format` to `"p3"` and `versio
 Use the [schema](pods.schema.json) to check field types and allowed values. The [specification](SPEC.md#conformance) also requires checks for duplicate keys, repeated dates, file size and nesting depth.
 
 ## Import and export
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/import-flow-dark.png">
-  <img src="assets/import-flow.png" alt="An app exports a file the person chooses to share. The receiver validates it, previews coverage and conflicts, saves the approved transfer, then checks a return export." width="100%">
-</picture>
 
 1. **Validate the file.** Check the core fields and each extension your app understands.
 2. **Preview the import.** Show the date range, record count and conflicts. Stop if saving would discard a value.

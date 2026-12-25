@@ -67,7 +67,9 @@ bounded before decoding. Object inputs are bounded by their compact JSON byte si
 Enable format validation when using a third-party JSON Schema implementation.
 Passing the schema alone does not prove semantic conformance or medical accuracy.
 
-`parsePODS(text)` parses and validates JSON text. `validatePODS(value)` validates an existing
+In [Rust](docs/RUST.md), `pods_framework::parse(bytes)` checks a version 1 file. Call `history.confirmed_starts()` separately to check the confirmed dates.
+
+In JavaScript, `parsePODS(text)` parses and validates JSON text. `validatePODS(value)` validates an existing
 JSON object. They reject unsupported content, perform no normalization and make no
 network calls. The validator returns the original object. It neither clones nor freezes
 it. Keep records unchanged between preview and commit. Extension payloads

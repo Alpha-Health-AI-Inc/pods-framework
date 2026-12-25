@@ -8,12 +8,13 @@ Write `"format": "p3"` and `"version": "1.0.0"`. The identifier `p3` comes from 
 
 | Input | Function | Checks |
 | --- | --- | --- |
+| Version 1 bytes in Rust | [`pods_framework::parse(bytes)`](RUST.md#use-the-library) | Size, encoding, duplicate keys and core fields |
 | Version 1 JSON text | `parsePODS(text)` | Size, duplicate JSON keys and core fields |
 | An object your app constructed | `validatePODS(value)` | JSON values, size and core fields |
 | JSON text from either supported version | `parseCompatiblePODS(text)` | Text checks and the conversion rules below |
 | A local file in Node.js | `readPODSFile(path)` | Byte limit and UTF-8 decoding before `parseCompatiblePODS` |
 
-For version 1, call `confirmedPeriodStartDates(document)` separately to validate confirmed starts. A valid core document can contain an invalid extension. The CLI performs both checks and reports how many other extensions it left unchecked.
+Call `history.confirmed_starts()` in Rust or `confirmedPeriodStartDates(document)` in JavaScript separately to validate confirmed starts. A valid core document can contain an invalid extension. The CLI performs both checks and reports how many other extensions it left unchecked.
 
 Use `PODSDay` and `PODSDocument` in TypeScript. The older names `parseP3` and `validateP3` alias the strict version 1 functions.
 
@@ -27,9 +28,9 @@ In the [sample file](../examples/confirmed-start.pods), November 2 has spotting 
 
 ## Earlier files
 
-The compatible readers accept `0.1.0-draft.1` files containing core observations and the optional confirmed starts extension. They update the version in memory, validate the result and leave the original file untouched. They reject all other versions except `1.0.0`.
+The JavaScript compatibility readers accept `0.1.0-draft.1` files containing core observations and the optional confirmed starts extension. They update the version in memory, validate the result and leave the original file untouched. They reject all other versions except `1.0.0`.
 
-For a conversion notice, pass an `onUpgrade` callback as the second argument to `readPODSFile` or `parseCompatiblePODS`. The callback receives the original version. The CLI writes the notice to standard error.
+For a JavaScript conversion notice, pass an `onUpgrade` callback as the second argument to `readPODSFile` or `parseCompatiblePODS`. The callback receives the original version. The Node.js CLI writes the notice to standard error.
 
 If an earlier file contains another extension, use an adapter that understands its payload. Removing the extension or changing the version by hand can lose data.
 

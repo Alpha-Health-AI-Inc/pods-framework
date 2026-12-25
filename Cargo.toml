@@ -1,0 +1,23 @@
+[package]
+name = "pods-framework"
+version = "1.0.0"
+edition = "2021"
+license = "MIT"
+description = "Read and validate Period Open Data Standard files locally"
+repository = "https://github.com/Alpha-Health-AI-Inc/pods-framework"
+publish = false
+
+[lib]
+path = "rust/lib.rs"
+
+[[bin]]
+name = "pods"
+path = "rust/main.rs"
+
+[[test]]
+name = "conformance"
+path = "rust/conformance.rs"
+
+[dependencies]
+serde = "1"
+serde_json = "1"

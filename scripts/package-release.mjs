@@ -9,12 +9,27 @@ const source=fileURLToPath(new URL('..',import.meta.url));
 const files=['.gitattributes','.gitignore','README.md','SPEC.md','QUICKSTART.md','ARCHITECTURE.md','CONTRIBUTING.md','SECURITY.md','READINESS.md','LICENSE','package.json','package-lock.json','index.js','index.d.ts','file.js','file.d.ts','cli.js','examples/sqlite-roundtrip.mjs','pods.schema.json','docs/COMPATIBILITY.md','docs/RESEARCH.md','examples/observations.json','examples/extension.json','examples/confirmed-start.pods','test/conformance.test.js','test/vectors.json','test/cli.test.js','test/validation-hardening.test.js','scripts/package-release.mjs'];
 // Include the artwork and documents linked from the publication README.
 files.push(
+  'Cargo.toml', 'Cargo.lock', 'rust/lib.rs', 'rust/main.rs', 'rust/json.rs',
+  'rust/conformance.rs', 'docs/RUST.md', 'assets/pods-cycle.png', 'examples/read.rs',
   'assets/pods-framework-cover.png', 'assets/pods-framework-cover-dark.png',
   'assets/period-history.png', 'assets/period-history-dark.png',
   'assets/import-flow.png', 'assets/import-flow-dark.png',
   'publication/pods-white-paper.pdf', 'publication/pods-evidence-v1.2.zip',
   'publication/pods-period-health-guide.pdf', 'publication/hablist-member-guide.pdf',
 );
+// Check links against the exact archive manifest, including case on macOS.
+const manifest = new Set(files);
+for (const name of files.filter(file => file.endsWith('.md'))) {
+  const text = (await readFile(join(source, name), 'utf8')).replace(/^```[^]*?^```/gm, '');
+  for (const [, ref] of text.matchAll(/(?:\]\(|(?:href|src|srcset)=")([^"\s)]+)/g)) {
+    if (/^(https:|mailto:)/.test(ref)) continue;
+    const url = new URL(ref, 'file:///' + name);
+    const path = decodeURIComponent(url.pathname.slice(1));
+    if (url.protocol !== 'file:' || url.host || !manifest.has(path)) {
+      throw new Error(`Missing release target in ${name}: ${ref}`);
+    }
+  }
+}
 const temp=await mkdtemp(join(tmpdir(),'pods-framework-'));
 const root=join(temp,'pods-framework');
 for(const file of files){const target=join(root,file);await mkdir(dirname(target),{recursive:true});await copyFile(join(source,file),target);}

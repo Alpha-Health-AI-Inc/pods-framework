@@ -1,6 +1,8 @@
 # Testing PODS 1.0
 
-Run the full suite from the repository root with Node.js 24. The CLI and core tests also run on Node.js 22. The SQLite test skips on versions below 24.
+Run `cargo test --locked` for the [Rust library and CLI](docs/RUST.md). Both readers use [test/vectors.json](test/vectors.json).
+
+Run the JavaScript suite from the repository root with Node.js 24. The CLI and core tests also run on Node.js 22. The SQLite test skips on versions below 24.
 
 ```sh
 npm ci

@@ -1,6 +1,8 @@
 # Build a PODS importer and exporter
 
-Start with **Node.js 22 or later**. Extract the source ZIP or clone the repository. In the folder containing `cli.js`, run these commands. No package installation or account is required.
+Use the [Rust library or command](docs/RUST.md), follow the JavaScript example below, or implement the [specification](SPEC.md) directly.
+
+For JavaScript, start with **Node.js 22 or later**. Extract the source ZIP or clone the repository. In the folder containing `cli.js`, run these commands. No package installation or account is required.
 
 ```sh
 node cli.js --version

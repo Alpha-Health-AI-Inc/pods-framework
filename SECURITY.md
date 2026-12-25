@@ -4,7 +4,7 @@ Anyone with a copy of a `.pods` file can read the JSON. Dates, notes and extensi
 
 ## Import
 
-- Limit the input to 4 MiB before decoding. Reject invalid UTF-8, duplicate keys, nesting deeper than 20 and more than 5,000 daily records. Pass the original JSON text to `parsePODS` so the reader can detect repeated keys.
+- Limit the input to 4 MiB before decoding. Reject invalid UTF-8, duplicate keys, nesting deeper than 20 and more than 5,000 daily records. Pass the original bytes to `pods_framework::parse` in Rust or the original JSON text to `parsePODS` in JavaScript so the reader can detect repeated keys.
 - Select files through a local file picker. Never pass an untrusted URL, request parameter or upload name to `readPODSFile` as a filesystem path.
 - Treat notes and extension payloads as data. Render them as plain text. Never execute them, follow embedded instructions or fetch a namespace as a URL.
 - Use `validatePODS` for ordinary objects constructed by your application. Keep executable objects, proxies and getters outside the validation boundary.
