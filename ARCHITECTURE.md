@@ -4,15 +4,16 @@ The [SQLite example](examples/sqlite-roundtrip.mjs) stores daily entries and con
 
 ```mermaid
 flowchart LR
-A["Nov 4"]:::file --> B["Cramps"]:::record
-    A --> C["Start marked"]:::keep
-    B --> D[("diary")]:::record
-    C --> E[("day_one")]:::keep
-    D --> F["Export by local date"]:::file
+    A("Nov 4"):::focus --> B("Cramps"):::note
+    A --> C("Start marked"):::note
+    B --> D("diary"):::ink
+    C --> E("day_one"):::ink
+    D --> F("Nov 4 export"):::focus
     E --> F
-    classDef record fill:#fae4eb,color:#67213c,stroke:#cf7292
-    classDef file fill:#e1eefb,color:#163a5c,stroke:#7ca7c9
-    classDef keep fill:#d9f1e7,color:#144839,stroke:#60a48a
+    classDef ink fill:#1C2028,stroke:#505865,color:#F6F7FA,stroke-width:1px,rx:10,ry:10,font-weight:500,filter:none
+    classDef focus fill:#42192A,stroke:#FB5577,color:#FFE8EE,stroke-width:1px,rx:10,ry:10,font-weight:500,filter:none
+    classDef note fill:#292F39,stroke:#545D6D,color:#E1E6EF,stroke-width:1px,rx:10,ry:10,font-weight:500,filter:none
+    linkStyle default stroke:#858D9B,stroke-width:1.5px
 ```
 
 | PODS value | SQLite representation | Export rule |

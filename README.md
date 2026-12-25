@@ -1,5 +1,5 @@
 <picture>
-  <img src="assets/pods-cycle.png?raw=1" alt="PODS · An illustrated 30-day cycle">
+  <img src="assets/pods-cycle.png" alt="PODS Framework, a .pods file and an illustrated 30-day cycle">
 </picture>
 
 <p align="center">
@@ -14,9 +14,9 @@
 
 **PODS (Period Open Data Standard)** is a JSON format for moving period history between apps. It keeps the dates people marked as the start of a period separate from the days they logged bleeding.
 
-In this 30-day example, the period falls within the follicular phase. Ovulation marks the transition to the luteal phase. [Cycle timing varies](publication/pods-period-health-guide.pdf). PODS stores what the person recorded, including days when they explicitly logged no flow.
+In this 30-day example, the period falls within the follicular phase. Ovulation marks the transition to the luteal phase. [Cycle timing varies](publication/pods-period-health-guide.pdf). A `.pods` file carries the person’s entries without adding predicted dates.
 
-**Version 1.0** · [Rust](docs/RUST.md) · [JavaScript and TypeScript](QUICKSTART.md#use-the-reader-in-another-application) · [JSON Schema](pods.schema.json) · [MIT license](LICENSE)
+**Version 1.0** · [Rust source](rust/lib.rs) · [JavaScript and TypeScript](QUICKSTART.md#use-the-reader-in-another-application) · [JSON Schema](pods.schema.json) · [MIT license](LICENSE)
 
 ## Quickstart
 
@@ -50,12 +50,13 @@ Imagine switching trackers in November. You logged spotting on Monday and marked
 
 ```mermaid
 flowchart LR
-A["Nov 2 · Spotting"]:::record --> B["Nov 3 · No entry"]:::file
-    B --> C["Nov 4 · Day one"]:::keep
-    C --> D["Nov 5 · No flow"]:::record
-    classDef record fill:#fae4eb,color:#67213c,stroke:#cf7292
-    classDef file fill:#e1eefb,color:#163a5c,stroke:#7ca7c9
-    classDef keep fill:#d9f1e7,color:#144839,stroke:#60a48a
+    A("Nov 2<br/>Spotting"):::ink --> B("Nov 3<br/>No entry"):::note
+    B --> C("Nov 4<br/>Day one"):::focus
+    C --> D("Nov 5<br/>No flow"):::ink
+    classDef ink fill:#1C2028,stroke:#505865,color:#F6F7FA,stroke-width:1px,rx:10,ry:10,font-weight:500,filter:none
+    classDef focus fill:#42192A,stroke:#FB5577,color:#FFE8EE,stroke-width:1px,rx:10,ry:10,font-weight:500,filter:none
+    classDef note fill:#292F39,stroke:#545D6D,color:#E1E6EF,stroke-width:1px,rx:10,ry:10,font-weight:500,filter:none
+    linkStyle default stroke:#858D9B,stroke-width:1.5px
 ```
 
 | Date | What you recorded | What the new app should keep |
@@ -126,21 +127,15 @@ Use the [schema](pods.schema.json) to check field types and allowed values. The 
 ## Import and export
 
 ```mermaid
-sequenceDiagram
-    participant A as Original tracker
-    actor U as Person
-    participant B as New tracker
-    A->>U: Export selected records
-    U->>B: Open the .pods file
-    B->>B: Check dates and fields
-    B-->>U: Show conflicts and missing values
-    alt Approve
-        U->>B: Confirm the transfer
-        B->>B: Save and verify
-    else Cancel
-        U->>B: Cancel the transfer
-        B->>B: Leave records unchanged
-    end
+flowchart LR
+    A("Original tracker"):::ink --> B("Selected entries"):::note
+    B --> C(".pods file"):::focus
+    C --> D("New tracker"):::ink
+    D --> E("Review import"):::note
+    classDef ink fill:#1C2028,stroke:#505865,color:#F6F7FA,stroke-width:1px,rx:10,ry:10,font-weight:500,filter:none
+    classDef focus fill:#42192A,stroke:#FB5577,color:#FFE8EE,stroke-width:1px,rx:10,ry:10,font-weight:500,filter:none
+    classDef note fill:#292F39,stroke:#545D6D,color:#E1E6EF,stroke-width:1px,rx:10,ry:10,font-weight:500,filter:none
+    linkStyle default stroke:#858D9B,stroke-width:1.5px
 ```
 
 1. **Validate the file.** Check the core fields and each extension your app understands.

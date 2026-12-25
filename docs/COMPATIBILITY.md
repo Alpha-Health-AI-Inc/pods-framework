@@ -7,15 +7,17 @@ Write `"format": "p3"` and `"version": "1.0.0"`. The identifier `p3` comes from 
 ## Choosing a reader
 
 ```mermaid
-flowchart LR
-A{"File version"} -->|1.0.0| B["Rust or JavaScript"]:::keep
-    A -->|0.1.0-draft.1| C["JavaScript converter"]:::file
-    A -->|Unknown| D["Reject"]:::record
-    C -->|Supported| E["Convert a copy"]:::keep
-    C -->|Unsupported| D
-    classDef record fill:#fae4eb,color:#67213c,stroke:#cf7292
-    classDef file fill:#e1eefb,color:#163a5c,stroke:#7ca7c9
-    classDef keep fill:#d9f1e7,color:#144839,stroke:#60a48a
+flowchart TB
+    A("Check version"):::focus --> B("1.0.0"):::ink
+    A --> C("0.1.0-draft.1"):::ink
+    A --> D("Unknown"):::ink
+    B --> E("Rust or JavaScript"):::note
+    C --> F("Check migration rules"):::note
+    D --> G("Reject file"):::note
+    classDef ink fill:#1C2028,stroke:#505865,color:#F6F7FA,stroke-width:1px,rx:10,ry:10,font-weight:500,filter:none
+    classDef focus fill:#42192A,stroke:#FB5577,color:#FFE8EE,stroke-width:1px,rx:10,ry:10,font-weight:500,filter:none
+    classDef note fill:#292F39,stroke:#545D6D,color:#E1E6EF,stroke-width:1px,rx:10,ry:10,font-weight:500,filter:none
+    linkStyle default stroke:#858D9B,stroke-width:1.5px
 ```
 
 | Input | Function | Checks |

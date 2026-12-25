@@ -3,14 +3,16 @@
 Use the [Rust library or command](docs/RUST.md), follow the JavaScript example below, or implement the [specification](SPEC.md) directly.
 
 ```mermaid
-flowchart LR
-A["Open the file"]:::file --> B["Preview changes"]:::file
-    B -->|Approved| C["Save together"]:::keep
-    B -->|Cancelled| X["Keep existing records"]:::record
-    C --> D["Reopen and compare"]:::keep
-    classDef record fill:#fae4eb,color:#67213c,stroke:#cf7292
-    classDef file fill:#e1eefb,color:#163a5c,stroke:#7ca7c9
-    classDef keep fill:#d9f1e7,color:#144839,stroke:#60a48a
+flowchart TB
+    A("Open a copy"):::ink --> B("Review changes"):::focus
+    B --> C("Approve"):::ink
+    B --> D("Cancel"):::ink
+    C --> E("Save and verify"):::note
+    D --> F("Keep original"):::note
+    classDef ink fill:#1C2028,stroke:#505865,color:#F6F7FA,stroke-width:1px,rx:10,ry:10,font-weight:500,filter:none
+    classDef focus fill:#42192A,stroke:#FB5577,color:#FFE8EE,stroke-width:1px,rx:10,ry:10,font-weight:500,filter:none
+    classDef note fill:#292F39,stroke:#545D6D,color:#E1E6EF,stroke-width:1px,rx:10,ry:10,font-weight:500,filter:none
+    linkStyle default stroke:#858D9B,stroke-width:1.5px
 ```
 
 For JavaScript, start with **Node.js 22 or later**. Extract the source ZIP or clone the repository. In the folder containing `cli.js`, run these commands. No package installation or account is required.
@@ -34,11 +36,14 @@ cargo run --quiet --locked --example diary
 
 ```mermaid
 flowchart LR
-A["No flow · PMS false"]:::keep -->|Remove flow| B["Valid · PMS false"]:::file
-    B -->|Remove PMS| C["Invalid · Date alone"]:::record
-    classDef record fill:#fae4eb,color:#67213c,stroke:#cf7292
-    classDef file fill:#e1eefb,color:#163a5c,stroke:#7ca7c9
-    classDef keep fill:#d9f1e7,color:#144839,stroke:#60a48a
+    A("No flow · PMS false"):::ink --> B("Remove flow"):::note
+    B --> C("Valid · PMS false"):::focus
+    C --> D("Remove PMS"):::note
+    D --> E("Invalid · Date only"):::ink
+    classDef ink fill:#1C2028,stroke:#505865,color:#F6F7FA,stroke-width:1px,rx:10,ry:10,font-weight:500,filter:none
+    classDef focus fill:#42192A,stroke:#FB5577,color:#FFE8EE,stroke-width:1px,rx:10,ry:10,font-weight:500,filter:none
+    classDef note fill:#292F39,stroke:#545D6D,color:#E1E6EF,stroke-width:1px,rx:10,ry:10,font-weight:500,filter:none
+    linkStyle default stroke:#858D9B,stroke-width:1.5px
 ```
 
 **Check your answer.** Both the original and the first copy have three observations and one confirmed start. The copy loses the explicit no-flow answer. Removing `pms` as well makes the last row invalid because the date is its only field.

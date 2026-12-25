@@ -4,14 +4,18 @@ Anyone with a copy of a `.pods` file can read the JSON. Dates, notes and extensi
 
 ```mermaid
 flowchart LR
-F["Selected file"]:::file --> V["Local validation"]:::file
-    V --> P["Review changes"]:::keep
-    P -->|Approved| S[("Account storage")]:::keep
-    V -->|Invalid| X["No write"]:::record
-    P -->|Cancelled| X
-    classDef record fill:#fae4eb,color:#67213c,stroke:#cf7292
-    classDef file fill:#e1eefb,color:#163a5c,stroke:#7ca7c9
-    classDef keep fill:#d9f1e7,color:#144839,stroke:#60a48a
+    A("Selected file"):::ink --> B("Check locally"):::ink
+    B --> C("Review import"):::focus
+    B --> D("Invalid file"):::note
+    C --> E("Approved"):::ink
+    C --> F("Cancelled"):::note
+    E --> G("Save to account"):::focus
+    D --> H("No write"):::note
+    F --> H
+    classDef ink fill:#1C2028,stroke:#505865,color:#F6F7FA,stroke-width:1px,rx:10,ry:10,font-weight:500,filter:none
+    classDef focus fill:#42192A,stroke:#FB5577,color:#FFE8EE,stroke-width:1px,rx:10,ry:10,font-weight:500,filter:none
+    classDef note fill:#292F39,stroke:#545D6D,color:#E1E6EF,stroke-width:1px,rx:10,ry:10,font-weight:500,filter:none
+    linkStyle default stroke:#858D9B,stroke-width:1.5px
 ```
 
 **Before saving**, show whose account will receive the records. Keep the original file and any preview out of application logs.

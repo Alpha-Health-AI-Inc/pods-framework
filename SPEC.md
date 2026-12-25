@@ -3,16 +3,17 @@
 The **Period Open Data Standard** defines how apps exchange a recorded period history in one JSON file.
 
 ```mermaid
-flowchart LR
-P[".pods file"]:::file --> H["File details"]:::file
-    P --> D["days"]:::record
-    P -. optional .-> X["extensions"]:::keep
-    H --> V["IDs and export time"]
-    D --> O["Nov 4 · Cramps"]
-    X --> S["Nov 4 · Confirmed start"]
-    classDef record fill:#fae4eb,color:#67213c,stroke:#cf7292
-    classDef file fill:#e1eefb,color:#163a5c,stroke:#7ca7c9
-    classDef keep fill:#d9f1e7,color:#144839,stroke:#60a48a
+flowchart TB
+    P("PODS 1.0"):::focus --> H("File details"):::ink
+    P --> D("days"):::ink
+    P -.-> X("extensions"):::ink
+    H --- V("Format and time"):::note
+    D --- O("Nov 4 · Cramps"):::note
+    X --- S("Nov 4 · Day one"):::note
+    classDef ink fill:#1C2028,stroke:#505865,color:#F6F7FA,stroke-width:1px,rx:10,ry:10,font-weight:500,filter:none
+    classDef focus fill:#42192A,stroke:#FB5577,color:#FFE8EE,stroke-width:1px,rx:10,ry:10,font-weight:500,filter:none
+    classDef note fill:#292F39,stroke:#545D6D,color:#E1E6EF,stroke-width:1px,rx:10,ry:10,font-weight:500,filter:none
+    linkStyle default stroke:#858D9B,stroke-width:1.5px
 ```
 
 The [sample file](examples/confirmed-start.pods) records cramps and a confirmed start on November 4. The two records share a date. Either can exist alone.
@@ -71,14 +72,17 @@ Readers MUST reject repeated member names, including escaped equivalents, before
 
 ```mermaid
 flowchart LR
-A["Original bytes"]:::file --> B{"Core valid?"}
-    B -->|Yes| C{"All fields preserved?"}
-    B -->|No| X["Stop before writing"]:::record
-    C -->|No| X
-    C -->|Yes| D["Preview for approval"]:::keep
-    classDef record fill:#fae4eb,color:#67213c,stroke:#cf7292
-    classDef file fill:#e1eefb,color:#163a5c,stroke:#7ca7c9
-    classDef keep fill:#d9f1e7,color:#144839,stroke:#60a48a
+    A("Read file"):::ink --> B("Validate core"):::ink
+    B --> C("Check storage"):::ink
+    B --> X("Invalid file"):::note
+    C --> D("Preview import"):::focus
+    C --> E("Data loss"):::note
+    X --> F("Stop"):::note
+    E --> F
+    classDef ink fill:#1C2028,stroke:#505865,color:#F6F7FA,stroke-width:1px,rx:10,ry:10,font-weight:500,filter:none
+    classDef focus fill:#42192A,stroke:#FB5577,color:#FFE8EE,stroke-width:1px,rx:10,ry:10,font-weight:500,filter:none
+    classDef note fill:#292F39,stroke:#545D6D,color:#E1E6EF,stroke-width:1px,rx:10,ry:10,font-weight:500,filter:none
+    linkStyle default stroke:#858D9B,stroke-width:1.5px
 ```
 
 A reader MUST reject an invalid core file before writing records. An exporter MUST emit a valid core file. An importer can reject a valid file if its storage cannot preserve a recorded value.

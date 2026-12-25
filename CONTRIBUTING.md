@@ -6,14 +6,15 @@ Use fictional data in issues, examples and tests. See [Security and privacy](SEC
 
 ```mermaid
 flowchart LR
-A["Flow field absent"]:::file --> B["Import and export"]
-    B --> C["Field stays absent"]:::keep
-    B --> D["Field becomes none"]:::record
-    C --> E["Meaning preserved"]:::keep
-    D --> F["Report a mismatch"]:::record
-    classDef record fill:#fae4eb,color:#67213c,stroke:#cf7292
-    classDef file fill:#e1eefb,color:#163a5c,stroke:#7ca7c9
-    classDef keep fill:#d9f1e7,color:#144839,stroke:#60a48a
+    A("Flow omitted"):::ink --> B("Import and export"):::focus
+    B --> C("Still omitted"):::ink
+    B --> D("Changed to none"):::note
+    C --> E("Meaning preserved"):::ink
+    D --> F("Report a mismatch"):::note
+    classDef ink fill:#1C2028,stroke:#505865,color:#F6F7FA,stroke-width:1px,rx:10,ry:10,font-weight:500,filter:none
+    classDef focus fill:#42192A,stroke:#FB5577,color:#FFE8EE,stroke-width:1px,rx:10,ry:10,font-weight:500,filter:none
+    classDef note fill:#292F39,stroke:#545D6D,color:#E1E6EF,stroke-width:1px,rx:10,ry:10,font-weight:500,filter:none
+    linkStyle default stroke:#858D9B,stroke-width:1.5px
 ```
 
 Include the smallest file that reproduces the issue, the reader and writer versions, the expected result and the actual result. For example, if a missing `flow` becomes `"none"` after import, show both the input and the re-exported day.

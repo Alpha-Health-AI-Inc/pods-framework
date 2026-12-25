@@ -5,9 +5,15 @@
 We reviewed the instructions for ten period trackers. For each field, we counted how many trackers had documentation that described recording it.
 
 ```mermaid
+---
+config:
+  theme: base
+  themeVariables:
+    xyChart: {"backgroundColor": "#171B23", "titleColor": "#FFFFFF", "xAxisLabelColor": "#F1F2F5", "xAxisLineColor": "#727A88", "xAxisTickColor": "#727A88", "yAxisLabelColor": "#F1F2F5", "yAxisTitleColor": "#E2E6ED", "yAxisLineColor": "#727A88", "yAxisTickColor": "#727A88", "plotColorPalette": "#F35E83"}
+---
 xychart-beta
-    title "Selected fields documented across 10 trackers"
-    x-axis ["Date", "Flow intensity", "Spotting", "Energy", "Start marker"]
+    title "Documented fields in 10 trackers"
+    x-axis ["Date", "Flow", "Spotting", "Energy", "Start marker"]
     y-axis "Trackers" 0 --> 10
     bar [10, 6, 4, 3, 2]
 ```

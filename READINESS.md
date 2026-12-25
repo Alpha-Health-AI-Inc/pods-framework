@@ -21,12 +21,16 @@ npm test
 ## Local storage tests
 
 ```mermaid
-pie showData
-    title SQLite example · 13 expected outcomes
-    "Saved and exported" : 4
-    "Invalid core" : 7
-    "Invalid start dates" : 1
-    "Unsupported extension" : 1
+flowchart TB
+    A("13 test cases"):::focus --> B("4 saved"):::ink
+    A --> C("9 refused"):::ink
+    C --> D("7 invalid files"):::note
+    C --> E("1 invalid start list"):::note
+    C --> F("1 unknown extension"):::note
+    classDef ink fill:#1C2028,stroke:#505865,color:#F6F7FA,stroke-width:1px,rx:10,ry:10,font-weight:500,filter:none
+    classDef focus fill:#42192A,stroke:#FB5577,color:#FFE8EE,stroke-width:1px,rx:10,ry:10,font-weight:500,filter:none
+    classDef note fill:#292F39,stroke:#545D6D,color:#E1E6EF,stroke-width:1px,rx:10,ry:10,font-weight:500,filter:none
+    linkStyle default stroke:#858D9B,stroke-width:1.5px
 ```
 
 All nine refusals protect existing records. A test passes when the importer makes the expected decision.
