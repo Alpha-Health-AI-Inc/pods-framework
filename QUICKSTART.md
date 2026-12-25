@@ -19,7 +19,7 @@ flowchart TB
 
 ## Validate a sample export
 
-The [sample file](examples/confirmed-start.pods) contains three days of fictional observations and one confirmed period start. The [white paper](publication/pods-white-paper.pdf) explains why recording a start separately matters (pages 38–39). The [guides and research data](README.md#research-and-reading) are included in this repository.
+The [sample file](examples/confirmed-start.pods) contains three days of fictional observations and one confirmed period start. The [white paper](https://staging-www.alphahealth.one/pods/1.0/pods-white-paper.pdf) explains why recording a start separately matters (pages 38–39). The [guides and research data](README.md#research-and-reading) are included in this repository.
 
 Clone the repository or extract the source ZIP. In the folder containing `cli.js`, run the following command with **Node.js 22 or later**. No package installation is required.
 

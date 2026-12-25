@@ -4,7 +4,7 @@
   <a href="#quickstart">Quickstart</a> &nbsp; / &nbsp;
   <a href="SPEC.md">Specification</a> &nbsp; / &nbsp;
   <a href="QUICKSTART.md">Integration guide</a> &nbsp; / &nbsp;
-  <a href="publication/pods-white-paper.pdf">White paper</a> &nbsp; / &nbsp;
+  <a href="https://staging-www.alphahealth.one/pods/1.0/pods-white-paper.pdf">White paper</a> &nbsp; / &nbsp;
   <a href="#research-and-reading">Research and guides</a>
 </p>
 
@@ -30,7 +30,7 @@ Next, [connect the reader to your app](QUICKSTART.md#use-the-reader-in-another-a
 
 ## What the file preserves
 
-In this example, the person recorded spotting on November 2 and marked November 4 as the start of their period. An importer that treats spotting as day one shifts the start back two days. The [white paper](publication/pods-white-paper.pdf) shows how that changes the calculated cycle length (pages 38–39).
+In this example, the person recorded spotting on November 2 and marked November 4 as the start of their period. An importer that treats spotting as day one shifts the start back two days. The [white paper](https://staging-www.alphahealth.one/pods/1.0/pods-white-paper.pdf) shows how that changes the calculated cycle length (pages 38–39).
 
 ```mermaid
 flowchart LR
@@ -113,13 +113,13 @@ The source ZIP includes the paper, both guides and the study data. For more publ
 
 | Resource | What you’ll find |
 | --- | --- |
-| [PODS white paper, v1.2 (PDF, 59 pages)](publication/pods-white-paper.pdf) | A comparison of ten trackers’ import and export documentation and two tests with fictional records. |
+| [PODS white paper, v1.2 (PDF, 59 pages)](https://staging-www.alphahealth.one/pods/1.0/pods-white-paper.pdf) | A comparison of ten trackers’ import and export documentation and two tests with fictional records. |
 | [Research data and code (ZIP)](publication/pods-evidence-v1.2.zip) | Source tables and fictional records for the white paper. Reproduce the experiments with Node.js 24 and six pinned public files. |
-| [Period Health Guide (PDF, 24 pages)](publication/pods-period-health-guide.pdf) | What to record in a cycle diary, how to read your entries and what to bring to a care visit. |
-| [Hablist Member Guide (PDF, 21 pages)](publication/hablist-member-guide.pdf) | Preview period tracking, Ask and trip planning in a Hablist test build. Pages 15–18 show how the transfer works in that build. |
+| [Period Health Guide (PDF, 24 pages)](https://staging-www.alphahealth.one/pods/1.0/pods-period-health-guide.pdf) | What to record in a cycle diary, how to read your entries and what to bring to a care visit. |
+| [Hablist Member Guide (PDF, 21 pages)](https://staging-www.alphahealth.one/pods/1.0/hablist-member-guide.pdf) | Preview period tracking, Ask and trip planning in a Hablist test build. Pages 15–18 show how the transfer works in that build. |
 | [Research behind PODS](docs/RESEARCH.md) | Sources for the field definitions and related standards. |
 
-The cover illustrates one possible 30-day cycle. The period overlaps the follicular phase. [Cycle timing varies](publication/pods-period-health-guide.pdf).
+The cover illustrates one possible 30-day cycle. The period overlaps the follicular phase. [Cycle timing varies](https://staging-www.alphahealth.one/pods/1.0/pods-period-health-guide.pdf).
 
 The white paper’s version number identifies the publication. The [version 1 tests](READINESS.md#local-storage-tests) cover the file format in this repository.
 

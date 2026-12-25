@@ -1,6 +1,6 @@
 # Research behind PODS
 
-[White paper (PDF)](../publication/pods-white-paper.pdf) · [Data and code (ZIP)](../publication/pods-evidence-v1.2.zip) · [Period Health Guide](../publication/pods-period-health-guide.pdf) · [Hablist Member Guide](../publication/hablist-member-guide.pdf) · [All research](https://www.alphahealth.one/research)
+[White paper (PDF)](https://staging-www.alphahealth.one/pods/1.0/pods-white-paper.pdf) · [Data and code (ZIP)](../publication/pods-evidence-v1.2.zip) · [Period Health Guide](https://staging-www.alphahealth.one/pods/1.0/pods-period-health-guide.pdf) · [Hablist Member Guide](https://staging-www.alphahealth.one/pods/1.0/hablist-member-guide.pdf) · [All research](https://www.alphahealth.one/research)
 
 ## What do trackers document?
 
@@ -32,7 +32,7 @@ PODS records the person’s choice in the [confirmed starts extension](COMPATIBI
 
 ## Reproduce the two-day shift
 
-Pages 38–39 of the [white paper](../publication/pods-white-paper.pdf) compare two ways of reading the same fictional history. The [transfer example](../examples/hablist-transfer.pods) includes the dates needed to reproduce the comparison.
+Pages 38–39 of the [white paper](https://staging-www.alphahealth.one/pods/1.0/pods-white-paper.pdf) compare two ways of reading the same fictional history. The [transfer example](../examples/hablist-transfer.pods) includes the dates needed to reproduce the comparison.
 
 | Start used by the receiving app | Next confirmed start | Interval |
 | --- | --- | --- |
@@ -43,7 +43,7 @@ The difference comes from changing the start date during import. To check your i
 
 ## Study materials
 
-The [white paper](../publication/pods-white-paper.pdf) compares the published import and export instructions for ten trackers. Its [evidence bundle](../publication/pods-evidence-v1.2.zip) includes the source tables and fictional records used in the study. The paper and bundle share publication version 1.2. To test a PODS 1.0 implementation, use the [conformance cases](../test/vectors.json) and [storage checks](../READINESS.md).
+The [white paper](https://staging-www.alphahealth.one/pods/1.0/pods-white-paper.pdf) compares the published import and export instructions for ten trackers. Its [evidence bundle](../publication/pods-evidence-v1.2.zip) includes the source tables and fictional records used in the study. The paper and bundle share publication version 1.2. To test a PODS 1.0 implementation, use the [conformance cases](../test/vectors.json) and [storage checks](../READINESS.md).
 
 ## Related standards
 
