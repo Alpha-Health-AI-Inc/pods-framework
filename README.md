@@ -1,4 +1,4 @@
-[![PODS Framework and an illustrated 30-day cycle](assets/pods-cycle.png?raw=1)](assets/pods-cycle.png)
+[![PODS Framework and an illustrated 30-day cycle](https://staging-www.alphahealth.one/pods/1.0/pods-cycle.png)](https://staging-www.alphahealth.one/pods/1.0/pods-cycle.png)
 
 <p align="center">
   <a href="#quickstart">Quickstart</a> &nbsp; / &nbsp;
