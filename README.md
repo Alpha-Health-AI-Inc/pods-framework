@@ -1,4 +1,4 @@
-[![PODS Framework, a .pods file and an illustrated 30-day cycle](assets/pods-cycle.png?raw=1)](assets/pods-cycle.png)
+[![PODS Framework and an illustrated 30-day cycle](assets/pods-cycle.png?raw=1)](assets/pods-cycle.png)
 
 <p align="center">
   <a href="#quickstart">Quickstart</a> &nbsp; / &nbsp;
