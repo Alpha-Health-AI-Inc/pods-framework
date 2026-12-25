@@ -1,0 +1,238 @@
+[
+  {
+    "name": "Empty history",
+    "input": {
+      "format": "p3",
+      "version": "1.0.0",
+      "exportedAt": "2026-11-09T12:00:00Z",
+      "days": []
+    },
+    "schemaValid": true,
+    "coreValid": true,
+    "starts": []
+  },
+  {
+    "name": "Spotting, gap, confirmed start and explicit negative values",
+    "input": {
+      "format": "p3",
+      "version": "1.0.0",
+      "exportedAt": "2026-11-09T12:00:00Z",
+      "days": [
+        {
+          "date": "2026-11-02",
+          "flow": "spotting"
+        },
+        {
+          "date": "2026-11-04",
+          "symptoms": [
+            "cramps"
+          ]
+        },
+        {
+          "date": "2026-11-05",
+          "flow": "none",
+          "pms": false
+        }
+      ],
+      "extensions": {
+        "org.alphahealth.pods.period-starts.v1": {
+          "dates": [
+            "2026-11-04"
+          ]
+        }
+      }
+    },
+    "schemaValid": true,
+    "coreValid": true,
+    "starts": [
+      "2026-11-04"
+    ]
+  },
+  {
+    "name": "Confirmation without a daily observation",
+    "input": {
+      "format": "p3",
+      "version": "1.0.0",
+      "exportedAt": "2026-11-09T12:00:00Z",
+      "days": [],
+      "extensions": {
+        "org.alphahealth.pods.period-starts.v1": {
+          "dates": [
+            "2026-11-04"
+          ]
+        }
+      }
+    },
+    "schemaValid": true,
+    "coreValid": true,
+    "starts": [
+      "2026-11-04"
+    ]
+  },
+  {
+    "name": "Duplicate confirmation",
+    "input": {
+      "format": "p3",
+      "version": "1.0.0",
+      "exportedAt": "2026-11-09T12:00:00Z",
+      "days": [],
+      "extensions": {
+        "org.alphahealth.pods.period-starts.v1": {
+          "dates": [
+            "2026-11-04",
+            "2026-11-04"
+          ]
+        }
+      }
+    },
+    "schemaValid": true,
+    "coreValid": true,
+    "starts": null
+  },
+  {
+    "name": "Unknown extension",
+    "input": {
+      "format": "p3",
+      "version": "1.0.0",
+      "exportedAt": "2026-11-09T12:00:00Z",
+      "days": [],
+      "extensions": {
+        "org.example.diary.v1": {
+          "unit": "day",
+          "count": 1
+        }
+      }
+    },
+    "schemaValid": true,
+    "coreValid": true,
+    "starts": []
+  },
+  {
+    "name": "Leap day, explicit empty array and Unicode",
+    "input": {
+      "format": "p3",
+      "version": "1.0.0",
+      "exportedAt": "2026-11-09T12:00:00Z",
+      "days": [
+        {
+          "date": "2024-02-29",
+          "moods": [],
+          "notes": "café"
+        }
+      ]
+    },
+    "schemaValid": true,
+    "coreValid": true,
+    "starts": []
+  },
+  {
+    "name": "Duplicate local date",
+    "input": {
+      "format": "p3",
+      "version": "1.0.0",
+      "exportedAt": "2026-11-09T12:00:00Z",
+      "days": [
+        {
+          "date": "2026-11-04",
+          "flow": "light"
+        },
+        {
+          "date": "2026-11-04",
+          "pms": false
+        }
+      ]
+    },
+    "schemaValid": true,
+    "coreValid": false
+  },
+  {
+    "name": "Invalid calendar date",
+    "input": {
+      "format": "p3",
+      "version": "1.0.0",
+      "exportedAt": "2026-11-09T12:00:00Z",
+      "days": [
+        {
+          "date": "2026-02-29",
+          "flow": "light"
+        }
+      ]
+    },
+    "schemaValid": false,
+    "coreValid": false
+  },
+  {
+    "name": "Missing observation",
+    "input": {
+      "format": "p3",
+      "version": "1.0.0",
+      "exportedAt": "2026-11-09T12:00:00Z",
+      "days": [
+        {
+          "date": "2026-11-04"
+        }
+      ]
+    },
+    "schemaValid": false,
+    "coreValid": false
+  },
+  {
+    "name": "Null flow",
+    "input": {
+      "format": "p3",
+      "version": "1.0.0",
+      "exportedAt": "2026-11-09T12:00:00Z",
+      "days": [
+        {
+          "date": "2026-11-04",
+          "flow": null
+        }
+      ]
+    },
+    "schemaValid": false,
+    "coreValid": false
+  },
+  {
+    "name": "Contradictory symptoms",
+    "input": {
+      "format": "p3",
+      "version": "1.0.0",
+      "exportedAt": "2026-11-09T12:00:00Z",
+      "days": [
+        {
+          "date": "2026-11-04",
+          "flow": "light",
+          "symptoms": [
+            "none",
+            "cramps"
+          ]
+        }
+      ]
+    },
+    "schemaValid": false,
+    "coreValid": false
+  },
+  {
+    "name": "Unknown version",
+    "input": {
+      "format": "p3",
+      "version": "1.0",
+      "exportedAt": "2026-11-09T12:00:00Z",
+      "days": []
+    },
+    "schemaValid": false,
+    "coreValid": false
+  },
+  {
+    "name": "Unknown core field",
+    "input": {
+      "format": "p3",
+      "version": "1.0.0",
+      "exportedAt": "2026-11-09T12:00:00Z",
+      "days": [],
+      "predicted": true
+    },
+    "schemaValid": false,
+    "coreValid": false
+  }
+]

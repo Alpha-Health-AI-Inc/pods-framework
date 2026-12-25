@@ -1,0 +1,49 @@
+{
+  "name": "pods-framework",
+  "version": "1.0.0",
+  "private": true,
+  "description": "PODS file specification, reader and validator for exchanging period history between apps.",
+  "type": "module",
+  "main": "index.js",
+  "types": "index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.js"
+    },
+    "./schema": "./pods.schema.json",
+    "./file": {
+      "types": "./file.d.ts",
+      "default": "./file.js"
+    }
+  },
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "pods.schema.json",
+    "SPEC.md",
+    "README.md",
+    "LICENSE",
+    "docs",
+    "examples",
+    "cli.js",
+    "file.js",
+    "file.d.ts"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "validate": "node cli.js"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Alpha-Health-AI-Inc/pods-framework.git"
+  },
+  "devDependencies": {
+    "ajv": "8.20.0",
+    "ajv-formats": "3.0.1"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

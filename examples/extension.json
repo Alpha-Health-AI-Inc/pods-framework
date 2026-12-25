@@ -1,0 +1,38 @@
+{
+  "format": "p3",
+  "version": "1.0.0",
+  "exportedAt": "2026-11-15T12:00:00Z",
+  "days": [
+    {
+      "date": "2026-10-01",
+      "flow": "light",
+      "symptoms": [
+        "cramps"
+      ],
+      "energyLevel": "tired",
+      "notes": "Synthetic example only."
+    },
+    {
+      "date": "2026-10-02",
+      "flow": "medium",
+      "moods": [
+        "sensitive"
+      ],
+      "pms": false
+    }
+  ],
+  "extensions": {
+    "org.example.symptom-diary.v1": {
+      "observations": [
+        {
+          "date": "2026-10-01",
+          "selfReportedPain": 4,
+          "scale": {
+            "min": 0,
+            "max": 10
+          }
+        }
+      ]
+    }
+  }
+}

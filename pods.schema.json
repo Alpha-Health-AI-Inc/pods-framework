@@ -1,0 +1,131 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Period Open Data Standard (PODS) 1.0.0",
+  "description": "Recorded daily observations for one person. Semantic conformance also requires unique dates; see SPEC.md.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "version",
+    "exportedAt",
+    "days"
+  ],
+  "properties": {
+    "format": {
+      "const": "p3"
+    },
+    "version": {
+      "const": "1.0.0"
+    },
+    "exportedAt": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|[+-](?:[01]\\d|2[0-3]):[0-5]\\d)(?![\\s\\S])"
+    },
+    "days": {
+      "type": "array",
+      "maxItems": 5000,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "date"
+        ],
+        "minProperties": 2,
+        "properties": {
+          "date": {
+            "type": "string",
+            "format": "date"
+          },
+          "flow": {
+            "type": "string",
+            "enum": [
+              "none",
+              "spotting",
+              "light",
+              "medium",
+              "heavy"
+            ]
+          },
+          "moods": {
+            "type": "array",
+            "maxItems": 13,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "enum": [
+                "happy",
+                "sad",
+                "anxious",
+                "confident",
+                "excited",
+                "irritable",
+                "sensitive",
+                "mood_swings",
+                "not_in_control",
+                "angry",
+                "insecure",
+                "grateful",
+                "indifferent"
+              ]
+            }
+          },
+          "symptoms": {
+            "type": "array",
+            "maxItems": 10,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "enum": [
+                "none",
+                "cramps",
+                "ovulation",
+                "tender_breasts",
+                "headache",
+                "migraine",
+                "lower_back",
+                "leg",
+                "joint",
+                "vulvar"
+              ]
+            },
+            "not": {
+              "minItems": 2,
+              "contains": {
+                "const": "none"
+              }
+            }
+          },
+          "energyLevel": {
+            "type": "string",
+            "enum": [
+              "exhausted",
+              "tired",
+              "ok",
+              "energized"
+            ]
+          },
+          "pms": {
+            "type": "boolean"
+          },
+          "notes": {
+            "type": "string",
+            "maxLength": 2000,
+            "description": "The reader must also reject unpaired surrogates in notes."
+          }
+        }
+      }
+    },
+    "extensions": {
+      "type": "object",
+      "maxProperties": 32,
+      "propertyNames": {
+        "pattern": "^[a-z][a-z0-9]*(?:\\.[a-z][a-z0-9-]*){2,}(?![\\s\\S])",
+        "maxLength": 160
+      },
+      "additionalProperties": {
+        "type": "object"
+      }
+    }
+  }
+}

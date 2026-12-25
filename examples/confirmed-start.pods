@@ -1,0 +1,13 @@
+{
+  "format": "p3",
+  "version": "1.0.0",
+  "exportedAt": "2026-11-09T12:00:00Z",
+  "days": [
+    { "date": "2026-11-02", "flow": "spotting" },
+    { "date": "2026-11-04", "symptoms": ["cramps"] },
+    { "date": "2026-11-05", "flow": "none", "pms": false }
+  ],
+  "extensions": {
+    "org.alphahealth.pods.period-starts.v1": { "dates": ["2026-11-04"] }
+  }
+}
